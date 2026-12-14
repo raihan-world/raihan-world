@@ -4,308 +4,164 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RAIHAN WORLD | Gaming & Technology</title>
+<title>RAIHAN WORLD</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
-}
-
-body {
-  background: #070d19;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-
-header {
-  background: #0c1729;
-  padding: 20px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-  border-bottom: 1px solid #123e60;
-}
-
-.logo {
-  color: #00d9ff;
-  font-size: 25px;
-  font-weight: bold;
-  letter-spacing: 2px;
-}
-
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px;
-}
-
-nav a {
-  color: #dcecff;
-  text-decoration: none;
-  font-size: 14px;
-}
-
-nav a:hover {
-  color: #00d9ff;
-}
-
-.hero {
-  min-height: 490px;
-  padding: 100px 20px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  background:
-  radial-gradient(circle at top, #123e65, transparent 60%),
-  linear-gradient(135deg,#081426,#07101f);
-}
-
-.tag {
-  color: #00d9ff;
-  border: 1px solid #00d9ff;
-  padding: 9px 18px;
-  border-radius: 30px;
-  font-size: 12px;
-  letter-spacing: 2px;
-  margin-bottom: 25px;
-}
-
-.hero h1 {
-  font-size: clamp(35px, 7vw, 65px);
-  margin-bottom: 20px;
-}
-
-.hero h1 span {
-  color: #00d9ff;
-  text-shadow: 0 0 25px #008cff;
-}
-
-.hero p {
-  color: #b6c8df;
-  line-height: 1.8;
-  max-width: 550px;
-}
-
-.btn {
-  margin-top: 30px;
-  padding: 15px 30px;
-  background: #00cfff;
-  color: #07101f;
-  text-decoration: none;
-  border-radius: 8px;
-  font-weight: bold;
-  transition: 0.3s;
-}
-
-.btn:hover {
-  box-shadow: 0 0 25px #00cfff;
-  transform: translateY(-3px);
-}
-
-section {
-  padding: 65px 7%;
-  text-align: center;
-}
-
-.section-title {
-  color: #00d9ff;
-  font-size: 30px;
-  margin-bottom: 15px;
-}
-
-.section-desc {
-  color: #9eb2cb;
-  margin-bottom: 35px;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 22px;
-}
-
-.card {
-  background: linear-gradient(145deg,#14233b,#0b1425);
-  border: 1px solid #1b4261;
-  border-radius: 14px;
-  padding: 35px 22px;
-  text-align: left;
-  transition: 0.3s;
-}
-
-.card:hover {
-  transform: translateY(-7px);
-  border-color: #00d9ff;
-  box-shadow: 0 0 20px #006b9c55;
-}
-
-.card .emoji {
-  font-size: 35px;
-  margin-bottom: 20px;
-}
-
-.card h3 {
-  color: #00d9ff;
-  margin-bottom: 12px;
-}
-
-.card p {
-  color: #b4c5db;
-  line-height: 1.7;
-  font-size: 14px;
-}
-
-.about {
-  background: #0d192c;
-}
-
-footer {
-  padding: 30px 15px;
-  background: #050a12;
-  text-align: center;
-  color: #8499b3;
-  line-height: 2;
-}
-
-footer span {
-  color: #00d9ff;
-}
-
-@media(max-width:600px) {
-  header {
-    justify-content: center;
-    text-align: center;
-  }
-
-  nav {
-    justify-content: center;
-  }
-
-  .hero {
-    padding: 75px 18px;
-  }
-}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{background:#070d19;color:white;font-family:Arial,sans-serif}
+header{background:#0c1729;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;border-bottom:1px solid #123e60}
+.logo{color:#00d9ff;font-size:25px;font-weight:bold;letter-spacing:2px}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:#00d9ff}
+.hero{text-align:center;padding:90px 20px;background:radial-gradient(circle at top,#123e65,transparent 60%),#081426}
+.hero h1{font-size:clamp(35px,7vw,65px);margin-bottom:20px}
+.hero span{color:#00d9ff;text-shadow:0 0 20px #00aaff}
+.hero p{color:#b6c8df;line-height:1.8}
+.btn{display:inline-block;margin-top:25px;padding:14px 25px;background:#00cfff;color:#07101f;text-decoration:none;border-radius:8px;font-weight:bold}
+section{padding:60px 7%;text-align:center}
+.title{color:#00d9ff;font-size:29px;margin-bottom:15px}
+.desc{color:#9eb2cb;margin-bottom:25px}
+.search{width:100%;max-width:450px;padding:15px;margin:10px auto 30px;display:block;background:#101e33;border:1px solid #00d9ff;border-radius:10px;color:white;font-size:16px;outline:none}
+.categories{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.categories button{background:#12243c;color:#00d9ff;border:1px solid #245276;padding:10px 18px;border-radius:20px;cursor:pointer}
+.categories button:hover{background:#00cfff;color:#07101f}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.card{background:linear-gradient(145deg,#14233b,#0b1425);border:1px solid #1b4261;border-radius:14px;padding:27px 20px;text-align:left;transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:#00d9ff;box-shadow:0 0 18px #00d9ff33}
+.card .emoji{font-size:35px}
+.card h3{color:#00d9ff;margin:14px 0}
+.card p{color:#b4c5db;line-height:1.7;font-size:14px}
+.card a{display:inline-block;margin-top:15px;color:#00d9ff;text-decoration:none}
+.no-result{color:#ffb8b8;padding:20px;display:none}
+.about{background:#0d192c}
+footer{padding:30px;text-align:center;background:#050a12;color:#8499b3;line-height:2}
+footer span{color:#00d9ff}
+@media(max-width:600px){header{justify-content:center}nav{justify-content:center}.hero{padding:70px 18px}}
 </style>
 </head>
 
 <body>
 
 <header>
-  <div class="logo">RAIHAN WORLD.</div>
-
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#gaming">Gaming</a>
-    <a href="#technology">Technology</a>
-    <a href="#creativity">Creativity</a>
-    <a href="#about">About</a>
-  </nav>
+<div class="logo">RAIHAN WORLD.</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#gaming">Gaming</a>
+<a href="#technology">Technology</a>
+<a href="#creativity">Creativity</a>
+<a href="#about">About</a>
+</nav>
 </header>
 
 <div class="hero" id="home">
-  <div class="tag">WELCOME TO MY DIGITAL WORLD</div>
-
-  <h1>EXPLORE THE <span>FUTURE.</span></h1>
-
-  <p>
-    Gaming, Technology and Creativity.
-    Discover new ideas, explore digital worlds
-    and experience something different.
-  </p>
-
-  <a href="#gaming" class="btn">EXPLORE NOW →</a>
+<p style="color:#00d9ff;letter-spacing:3px;margin-bottom:20px">WELCOME TO MY DIGITAL WORLD</p>
+<h1>EXPLORE THE <span>FUTURE.</span></h1>
+<p>Gaming, Technology and Creativity.<br>Discover new ideas and explore digital worlds.</p>
+<a href="#gaming" class="btn">EXPLORE NOW →</a>
 </div>
 
 <section id="gaming">
-  <h2 class="section-title">🎮 GAMING ZONE</h2>
-  <p class="section-desc">Enter the world of gaming and adventure.</p>
+<h2 class="title">🎮 GAMING ZONE</h2>
+<p class="desc">Discover games and explore new adventures.</p>
 
-  <div class="cards">
-    <div class="card">
-      <div class="emoji">🎯</div>
-      <h3>Free Fire</h3>
-      <p>Gameplay, exciting moments and gaming content.</p>
-    </div>
+<input class="search" type="text" id="gameSearch" placeholder="🔍 Search your favourite game..." onkeyup="searchGames()">
 
-    <div class="card">
-      <div class="emoji">🕹️</div>
-      <h3>Adventure Games</h3>
-      <p>Discover amazing story and adventure games.</p>
-    </div>
+<div class="categories">
+<button onclick="filterGames('all')">All Games</button>
+<button onclick="filterGames('adventure')">Adventure</button>
+<button onclick="filterGames('action')">Action</button>
+<button onclick="filterGames('story')">Story</button>
+</div>
 
-    <div class="card">
-      <div class="emoji">🔥</div>
-      <h3>Gaming Shorts</h3>
-      <p>Funny clips, highlights and entertaining edits.</p>
-    </div>
-  </div>
+<div class="cards" id="gameCards">
+
+<div class="card game" data-category="adventure">
+<div class="emoji">🗺️</div>
+<h3>Adventure Games</h3>
+<p>Explore mysterious worlds and exciting adventures.</p>
+<a href="https://play.google.com/store/search?q=adventure%20games&c=apps" target="_blank">Explore Games →</a>
+</div>
+
+<div class="card game" data-category="action">
+<div class="emoji">🎯</div>
+<h3>Action Games</h3>
+<p>Discover exciting action and battle games.</p>
+<a href="https://play.google.com/store/search?q=action%20games&c=apps" target="_blank">Explore Games →</a>
+</div>
+
+<div class="card game" data-category="story">
+<div class="emoji">📖</div>
+<h3>Story Games</h3>
+<p>Experience games with amazing stories and characters.</p>
+<a href="https://play.google.com/store/search?q=story%20games&c=apps" target="_blank">Explore Games →</a>
+</div>
+
+<div class="card game" data-category="action">
+<div class="emoji">🔥</div>
+<h3>Free Fire</h3>
+<p>Discover the world of battle royale gaming.</p>
+<a href="https://play.google.com/store/search?q=free%20fire&c=apps" target="_blank">Explore Game →</a>
+</div>
+
+</div>
+<p class="no-result" id="noResult">No games found. Try another search!</p>
 </section>
 
 <section id="technology">
-  <h2 class="section-title">💻 TECHNOLOGY HUB</h2>
-  <p class="section-desc">Explore the world of modern technology.</p>
-
-  <div class="cards">
-    <div class="card">
-      <div class="emoji">📱</div>
-      <h3>Gadgets</h3>
-      <p>Explore smartphones and exciting gadgets.</p>
-    </div>
-
-    <div class="card">
-      <div class="emoji">🤖</div>
-      <h3>Artificial Intelligence</h3>
-      <p>Discover AI tools and creative possibilities.</p>
-    </div>
-
-    <div class="card">
-      <div class="emoji">🌐</div>
-      <h3>Digital World</h3>
-      <p>Learn about websites, internet and technology.</p>
-    </div>
-  </div>
+<h2 class="title">💻 TECHNOLOGY HUB</h2>
+<p class="desc">Discover the future of technology.</p>
+<div class="cards">
+<div class="card"><div class="emoji">📱</div><h3>Gadgets</h3><p>Explore smartphones and modern gadgets.</p></div>
+<div class="card"><div class="emoji">🤖</div><h3>Artificial Intelligence</h3><p>Discover AI tools and new possibilities.</p></div>
+<div class="card"><div class="emoji">🌐</div><h3>Digital World</h3><p>Learn about websites, internet and technology.</p></div>
+</div>
 </section>
 
 <section id="creativity">
-  <h2 class="section-title">🎬 CREATIVE WORLD</h2>
-  <p class="section-desc">Ideas become reality through creativity.</p>
-
-  <div class="cards">
-    <div class="card">
-      <div class="emoji">🎥</div>
-      <h3>Video Editing</h3>
-      <p>Creative edits and cinematic videos.</p>
-    </div>
-
-    <div class="card">
-      <div class="emoji">✨</div>
-      <h3>AI Creativity</h3>
-      <p>Explore creative projects powered by AI.</p>
-    </div>
-  </div>
+<h2 class="title">🎬 CREATIVE WORLD</h2>
+<p class="desc">Ideas become reality through creativity.</p>
+<div class="cards">
+<div class="card"><div class="emoji">🎥</div><h3>Video Editing</h3><p>Explore creative editing and cinematic ideas.</p></div>
+<div class="card"><div class="emoji">✨</div><h3>AI Creativity</h3><p>Discover new creative possibilities with AI.</p></div>
+</div>
 </section>
 
 <section class="about" id="about">
-  <h2 class="section-title">ABOUT RAIHAN WORLD</h2>
-  <p class="section-desc">
-    A personal digital platform built around Gaming,
-    Technology and Creativity.
-    <br><br>
-    Dream Big. Create More. Keep Exploring.
-  </p>
+<h2 class="title">ABOUT RAIHAN WORLD</h2>
+<p class="desc">A personal digital platform dedicated to Gaming, Technology and Creativity.<br><br>Dream Big. Create More. Keep Exploring.</p>
 </section>
 
 <footer>
-  <p>© 2026 <span>RAIHAN WORLD</span></p>
-  <p>Made with passion by Raihan.</p>
+<p>© 2026 <span>RAIHAN WORLD</span></p>
+<p>Made with passion by Raihan.</p>
 </footer>
+
+<script>
+function searchGames(){
+const input=document.getElementById("gameSearch").value.toLowerCase();
+const games=document.querySelectorAll(".game");
+let count=0;
+games.forEach(game=>{
+const match=game.innerText.toLowerCase().includes(input);
+game.style.display=match?"block":"none";
+if(match)count++;
+});
+document.getElementById("noResult").style.display=count===0?"block":"none";
+}
+
+function filterGames(category){
+const games=document.querySelectorAll(".game");
+let count=0;
+games.forEach(game=>{
+const match=category==="all"||game.dataset.category===category;
+game.style.display=match?"block":"none";
+if(match)count++;
+});
+document.getElementById("gameSearch").value="";
+document.getElementById("noResult").style.display=count===0?"block":"none";
+}
+</script>
 
 </body>
 </html>
