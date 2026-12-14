@@ -4,51 +4,48 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RAIHAN WORLD | Gaming Zone</title>
+<title>RAIHAN WORLD | Gaming & Technology</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
-body{background:#070d19;color:white;font-family:Arial,sans-serif}
-header{background:#0c1729;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;border-bottom:1px solid #123e60}
-.logo{color:#00d9ff;font-size:24px;font-weight:bold;letter-spacing:2px}
-nav{display:flex;gap:15px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-size:14px}
-nav a:hover{color:#00d9ff}
-.hero{text-align:center;padding:75px 20px;background:radial-gradient(circle at top,#123e65,transparent 60%),#081426}
-.hero h1{font-size:clamp(35px,7vw,60px);margin:20px 0}
-.hero span{color:#00d9ff;text-shadow:0 0 20px #00aaff}
-.hero p{color:#b6c8df;line-height:1.8}
-.btn{display:inline-block;margin-top:25px;padding:14px 25px;background:#00cfff;color:#07101f;text-decoration:none;border-radius:8px;font-weight:bold}
-section{padding:55px 7%;text-align:center}
-.title{color:#00d9ff;font-size:29px;margin-bottom:15px}
-.desc{color:#9eb2cb;margin-bottom:25px;line-height:1.7}
-.search{width:100%;max-width:500px;padding:16px;margin:10px auto 25px;display:block;background:#101e33;border:1px solid #00d9ff;border-radius:10px;color:white;font-size:16px;outline:none}
-.categories{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px}
-.categories button{background:#12243c;color:#00d9ff;border:1px solid #245276;padding:11px 18px;border-radius:25px;cursor:pointer}
-.categories button:hover,.categories button.active{background:#00cfff;color:#07101f}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.card{background:linear-gradient(145deg,#14233b,#0b1425);border:1px solid #1b4261;border-radius:14px;overflow:hidden;text-align:left;transition:.3s}
-.card:hover{transform:translateY(-6px);border-color:#00d9ff;box-shadow:0 0 18px #00d9ff33}
-.cover{height:190px;background:radial-gradient(circle at top,#12618b,#10182b 70%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.cover img{position:absolute;width:100%;height:100%;object-fit:cover;display:none}
-.cover .emoji{font-size:65px;text-shadow:0 0 20px #00d9ff}
-.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#07101f)}
-.card-content{padding:18px}
-.card h3{color:#00d9ff;margin-bottom:10px;font-size:18px}
-.card p{color:#b4c5db;line-height:1.6;font-size:13px}
-.tag{display:inline-block;font-size:11px;color:#00d9ff;background:#10314a;padding:6px 10px;border-radius:15px;margin:10px 5px 10px 0}
-.rating{color:#ffd166;font-size:12px;margin:8px 0}
-.card a{display:block;text-align:center;background:#00cfff;color:#07101f;padding:11px;margin-top:13px;border-radius:7px;text-decoration:none;font-weight:bold;font-size:13px}
-.no-result{display:none;color:#ffb8b8;padding:20px}
-.about{background:#0d192c}
-footer{padding:30px;text-align:center;background:#050a12;color:#8499b3;line-height:2}
-footer span{color:#00d9ff}
-@media(max-width:600px){header{justify-content:center}nav{justify-content:center}.hero{padding:60px 18px}.cover{height:175px}}
+body{font-family:Arial,sans-serif;background:#07111f;color:#fff}
+header{background:#0c1b30;padding:20px;text-align:center;border-bottom:1px solid #087cff}
+header h1{font-size:30px;color:#19baff;letter-spacing:2px}
+header p{color:#a9c8e8;margin-top:7px}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:15px;background:#0a1729;position:sticky;top:0;z-index:5}
+nav a{color:white;text-decoration:none;padding:10px 14px;border-radius:8px;background:#142b47}
+nav a:hover{background:#087cff}
+.hero{text-align:center;padding:55px 15px;background:linear-gradient(135deg,#07111f,#103e70)}
+.hero h2{font-size:30px;color:#29c5ff;margin-bottom:12px}
+.hero p{color:#c3d9ee;line-height:1.6}
+section{padding:35px 16px;max-width:1100px;margin:auto}
+h2.section-title{color:#20baff;margin-bottom:20px}
+.search{width:100%;padding:14px;border-radius:9px;border:1px solid #238bdf;background:#10243b;color:white;font-size:16px;margin-bottom:16px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filters button{background:#142b47;color:white;border:1px solid #1767a5;padding:9px 14px;border-radius:20px}
+.filters button.active,.filters button:hover{background:#087cff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px}
+.card{background:#10223a;border:1px solid #1b4770;border-radius:13px;overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:#20baff}
+.cover{height:145px;background:linear-gradient(135deg,#123b67,#07111f);display:flex;align-items:center;justify-content:center;position:relative}
+.cover img{width:100%;height:100%;object-fit:cover;display:none}
+.emoji{font-size:55px}
+.info{padding:14px}
+.info h3{color:#36c6ff;margin-bottom:8px}
+.info p{font-size:13px;color:#b8cce0;line-height:1.5;min-height:55px}
+.tag{font-size:11px;color:#68cfff;margin:10px 0}
+.info a{display:inline-block;color:white;background:#087cff;padding:9px 12px;border-radius:7px;text-decoration:none;font-size:13px}
+.panel{background:#10223a;border:1px solid #1b4770;padding:22px;border-radius:12px;margin-top:15px;line-height:1.8;color:#c5d9ed}
+.panel h3{color:#25baff;margin-bottom:8px}
+footer{text-align:center;padding:25px;background:#050c16;color:#9ab6d2;margin-top:25px}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">RAIHAN WORLD.</div>
+<h1>RAIHAN WORLD</h1>
+<p>Gaming • Technology • Creativity</p>
+</header>
+
 <nav>
 <a href="#home">Home</a>
 <a href="#gaming">Gaming</a>
@@ -56,149 +53,169 @@ footer span{color:#00d9ff}
 <a href="#creativity">Creativity</a>
 <a href="#about">About</a>
 </nav>
-</header>
 
 <div class="hero" id="home">
-<p style="color:#00d9ff;letter-spacing:3px">WELCOME TO MY DIGITAL WORLD</p>
-<h1>EXPLORE THE <span>FUTURE.</span></h1>
-<p>Gaming, Technology and Creativity.<br>Discover your next favourite game.</p>
-<a href="#gaming" class="btn">EXPLORE GAMES →</a>
+<h2>WELCOME TO RAIHAN WORLD</h2>
+<p>Explore games, discover technology and unlock your creativity.<br>One world. Unlimited possibilities.</p>
 </div>
 
 <section id="gaming">
-<h2 class="title">🎮 GAME DISCOVERY HUB</h2>
-<p class="desc">Discover Android games and mobile alternatives to popular PC games.</p>
-<input class="search" id="gameSearch" placeholder="🔍 Search GTA, PUBG, Minecraft..." oninput="renderGames()">
-<div class="categories">
-<button class="active" onclick="filterGames('all',this)">All Games</button>
-<button onclick="filterGames('action',this)">Action</button>
-<button onclick="filterGames('adventure',this)">Adventure</button>
-<button onclick="filterGames('racing',this)">Racing</button>
-<button onclick="filterGames('story',this)">Story</button>
-<button onclick="filterGames('survival',this)">Survival</button>
-</div>
-<div class="cards" id="gameCards"></div>
-<p class="no-result" id="noResult">No games found. Try another name!</p>
+<h2 class="section-title">🎮 Gaming Zone</h2>
+<input class="search" id="search" placeholder="Search games..." oninput="renderGames()">
+<div class="filters" id="filters"></div>
+<div class="grid" id="gameGrid"></div>
 </section>
 
 <section id="technology">
-<h2 class="title">💻 TECHNOLOGY HUB</h2>
-<p class="desc">Discover the future of technology.</p>
-<div class="cards">
-<div class="card"><div class="card-content"><h3>📱 Smartphones</h3><p>Explore mobile phones and useful gadgets.</p></div></div>
-<div class="card"><div class="card-content"><h3>🤖 AI Tools</h3><p>Discover artificial intelligence and creativity.</p></div></div>
-<div class="card"><div class="card-content"><h3>🌐 Digital World</h3><p>Learn about websites and internet technology.</p></div></div>
+<h2 class="section-title">💻 Technology Zone</h2>
+<div class="grid">
+<div class="card"><div class="info"><h3>Artificial Intelligence</h3><p>Explore AI tools and learn how artificial intelligence works.</p></div></div>
+<div class="card"><div class="info"><h3>Mobile Technology</h3><p>Discover smartphone features, apps and useful tips.</p></div></div>
+<div class="card"><div class="info"><h3>PC & Hardware</h3><p>Explore computers, processors, graphics and gaming setups.</p></div></div>
+<div class="card"><div class="info"><h3>Web Development</h3><p>Learn websites, HTML, CSS and JavaScript.</p></div></div>
 </div>
 </section>
 
 <section id="creativity">
-<h2 class="title">🎬 CREATIVE WORLD</h2>
-<p class="desc">Ideas become reality through creativity.</p>
-<div class="cards">
-<div class="card"><div class="card-content"><h3>🎥 Video Editing</h3><p>Discover editing and cinematic creativity.</p></div></div>
-<div class="card"><div class="card-content"><h3>✨ AI Creativity</h3><p>Explore new creative possibilities with AI.</p></div></div>
+<h2 class="section-title">✨ Creativity Zone</h2>
+<div class="panel">
+<h3>Think. Create. Inspire.</h3>
+<p>A space for editing, digital creativity, new ideas and creative projects.</p>
 </div>
 </section>
 
-<section class="about" id="about">
-<h2 class="title">ABOUT RAIHAN WORLD</h2>
-<p class="desc">A personal digital platform dedicated to Gaming, Technology and Creativity.<br><br>Dream Big. Create More. Keep Exploring.</p>
+<section id="about">
+<h2 class="section-title">👤 About Raihan World</h2>
+<div class="panel">
+<h3>Welcome to my world!</h3>
+<p>RAIHAN WORLD is a platform about gaming, technology and creativity. Discover new games, explore technology and enjoy the digital world.</p>
+</div>
 </section>
 
 <footer>
-<p>© 2026 <span>RAIHAN WORLD</span></p>
-<p>Made with passion by Raihan.</p>
+<p>© 2026 RAIHAN WORLD | Made with passion 💙</p>
 </footer>
 
 <script>
 const games=[
-["PUBG Mobile","🎯","action","Battle royale action and survival.","PUBG PC","PUBG Mobile"],
-["Free Fire MAX","🔥","action","Fast-paced mobile battle royale.","PUBG PC","Garena Free Fire"],
-["Call of Duty Mobile","🎖️","action","Multiplayer shooting and battle royale.","Call of Duty PC","Call of Duty: Mobile"],
-["Minecraft","🧱","adventure","Build, explore and survive in a block world.","Minecraft PC","Minecraft"],
-["Roblox","🎮","adventure","Explore millions of user-created experiences.","Roblox PC","Roblox"],
-["Gangstar Vegas","🚗","action","Open-world crime and driving adventure.","GTA V","Gangstar Vegas"],
-["Payback 2","💥","action","Open-world action with exciting missions.","GTA V","Payback 2"],
-["CarX Street","🏎️","racing","Open-world street racing experience.","Forza Horizon","CarX Street"],
-["Asphalt Legends","🏁","racing","High-speed arcade racing.","Forza Horizon","Asphalt 9: Legends"],
-["GRID Autosport","🏎️","racing","Realistic racing on mobile.","Forza Motorsport","Grid Autosport"],
-["Genshin Impact","⚔️","adventure","Explore a beautiful fantasy open world.","PC RPG Games","Genshin Impact"],
-["Wuthering Waves","🌊","adventure","Open-world action RPG adventure.","PC Action RPG","Wuthering Waves"],
-["Sky: Children of the Light","🕊️","adventure","Explore a beautiful world with friends.","Adventure PC Games","Sky: Children of the Light"],
-["Life is Strange","📖","story","A choice-driven narrative adventure.","Story PC Games","Life Is Strange"],
-["The Walking Dead","🧟","story","Story-based survival adventure.","The Walking Dead PC","The Walking Dead (video game)"],
-["Oxenfree","👻","story","Mystery and supernatural storytelling.","Oxenfree PC","Oxenfree"],
-["Terraria","⛏️","adventure","Explore, craft and fight in a 2D world.","Terraria PC","Terraria"],
-["Stardew Valley","🌾","story","Build a farm and enjoy countryside life.","Stardew Valley PC","Stardew Valley"],
-["ARK Ultimate Mobile Edition","🦖","survival","Survive among prehistoric creatures.","ARK Survival Evolved","Ark: Survival Evolved"],
-["Last Day on Earth","☣️","survival","Survive in a post-apocalyptic world.","Survival PC Games","Last Day on Earth: Survival"],
-["Don't Starve","🔥","survival","Survive in a strange and mysterious world.","Don't Starve PC","Don't Starve"],
-["World of Tanks Blitz","🛡️","action","Team-based mobile tank battles.","World of Tanks PC","World of Tanks Blitz"],
-["Modern Combat 5","🎖️","action","Mobile military shooting action.","Battlefield PC","Modern Combat 5: Blackout"],
-["Real Racing 3","🏆","racing","Realistic cars and racing circuits.","Forza Motorsport","Real Racing 3"],
-["Need for Speed No Limits","🚘","racing","Street racing and car customization.","Need for Speed PC","Need for Speed: No Limits"],
-["Alien Isolation","👽","survival","A suspenseful survival adventure.","Alien Isolation PC","Alien: Isolation"],
-["Very Little Nightmares","🌑","adventure","A mysterious puzzle-platform adventure.","Little Nightmares PC","Very Little Nightmares"],
-["Hitman Sniper","🎯","action","Strategic sniper missions.","Hitman PC","Hitman: Sniper"],
-["Bully Anniversary Edition","🏫","story","An open-world school adventure.","Bully PC","Bully (video game)"],
-["Max Payne Mobile","🌃","action","Classic cinematic action adventure.","Max Payne PC","Max Payne"]
+["PUBG Mobile","🔫","Battle Royale","Survival battle game","PUBG Mobile"],
+["Free Fire MAX","🔥","Battle Royale","Fast-paced battle royale action","Garena Free Fire"],
+["Call of Duty Mobile","🎯","Action","Multiplayer shooting action","Call of Duty Mobile"],
+["Minecraft","⛏️","Adventure","Build and explore your own world","Minecraft"],
+["Roblox","🧱","Adventure","Explore games and creative worlds","Roblox"],
+["Gangstar Vegas","🚗","Open World","Open-world action adventure","Gangstar Vegas"],
+["Payback 2","🏎️","Action","Arcade action and racing","Payback 2"],
+["CarX Street","🏁","Racing","Open-world street racing","CarX Street"],
+["Asphalt Legends","🏎️","Racing","High-speed arcade racing","Asphalt Legends Unite"],
+["GRID Autosport","🚘","Racing","Realistic motorsport racing","Grid Autosport"],
+["Genshin Impact","⚔️","Adventure","Fantasy open-world adventure","Genshin Impact"],
+["Wuthering Waves","🌊","Adventure","Action role-playing adventure","Wuthering Waves"],
+["Sky Children of the Light","🕊️","Adventure","Explore a beautiful fantasy world","Sky Children of the Light"],
+["Life is Strange","🎭","Story","Story-driven adventure","Life Is Strange"],
+["The Walking Dead","🧟","Story","Story-based survival adventure","The Walking Dead"],
+["Oxenfree","👻","Story","Mystery and supernatural story","Oxenfree"],
+["Terraria","🌳","Adventure","Explore and build in a 2D world","Terraria"],
+["Stardew Valley","🌻","Adventure","Farming and life simulation","Stardew Valley"],
+["ARK Ultimate Mobile","🦖","Adventure","Explore a world of dinosaurs","Ark Survival Evolved"],
+["Last Day on Earth","🏕️","Survival","Survival adventure","Last Day on Earth Survival"],
+["Don't Starve","🔥","Survival","Survive in a strange world","Don't Starve"],
+["World of Tanks Blitz","🚜","Action","Team-based vehicle battles","World of Tanks Blitz"],
+["Modern Combat 5","🎮","Action","Mobile action campaign","Modern Combat 5 Blackout"],
+["Real Racing 3","🏎️","Racing","Realistic circuit racing","Real Racing 3"],
+["Need for Speed No Limits","🚗","Racing","Street racing experience","Need for Speed No Limits"],
+["Alien Isolation","👽","Horror","Sci-fi survival adventure","Alien Isolation"],
+["Very Little Nightmares","🌙","Adventure","Puzzle and mystery adventure","Very Little Nightmares"],
+["Hitman Sniper","🎯","Action","Strategy-based sniper game","Hitman Sniper"],
+["Bully Anniversary Edition","🏫","Adventure","Open-world school adventure","Bully Scholarship Edition"],
+["Max Payne Mobile","🕶️","Action","Story-driven action game","Max Payne"]
 ];
 
-let currentCategory="all";
+const categories=["All","Battle Royale","Action","Racing","Adventure","Story","Survival"];
+let active="All";
+
+const filters=document.getElementById("filters");
+categories.forEach(c=>{
+ const b=document.createElement("button");
+ b.textContent=c;
+ if(c==="All")b.classList.add("active");
+ b.onclick=()=>{
+  active=c;
+  document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");
+  renderGames();
+ };
+ filters.appendChild(b);
+});
 
 function renderGames(){
- const query=document.getElementById("gameSearch").value.toLowerCase().trim();
+ const q=document.getElementById("search").value.toLowerCase();
+ const grid=document.getElementById("gameGrid");
+ grid.innerHTML="";
  const filtered=games.filter(g=>
- (currentCategory==="all"||g[2]===currentCategory)&&
- g.join(" ").toLowerCase().includes(query)
+  (active==="All"||g[2]===active)&&g[0].toLowerCase().includes(q)
  );
 
- document.getElementById("gameCards").innerHTML=filtered.map((g,i)=>`
- <div class="card">
-  <div class="cover">
-   <img alt="${g[0]} artwork" loading="lazy">
-   <div class="emoji">${g[1]}</div>
-  </div>
-  <div class="card-content">
-   <h3>${g[0]}</h3>
-   <p>${g[3]}</p>
-   <span class="tag">ANDROID GAME</span>
-   <span class="tag">${g[2].toUpperCase()}</span>
-   <p style="margin-top:8px">PC inspiration: ${g[4]}</p>
-   <div class="rating">⭐ Check current user rating on Play Store</div>
-   <a href="https://play.google.com/store/search?q=${encodeURIComponent(g[0])}&c=apps" target="_blank" rel="noopener">VIEW ON PLAY STORE →</a>
-  </div>
- </div>
- `).join("");
+ filtered.forEach(g=>{
+  const card=document.createElement("div");
+  card.className="card";
+  const cover=document.createElement("div");
+  cover.className="cover";
+  const emoji=document.createElement("span");
+  emoji.className="emoji";
+  emoji.textContent=g[1];
+  const img=document.createElement("img");
+  img.alt=g[0]+" image";
+  cover.append(img,emoji);
 
- document.getElementById("noResult").style.display=filtered.length?"none":"block";
+  const info=document.createElement("div");
+  info.className="info";
+  const title=document.createElement("h3");
+  title.textContent=g[0];
+  const desc=document.createElement("p");
+  desc.textContent=g[3];
+  const tag=document.createElement("div");
+  tag.className="tag";
+  tag.textContent=g[2];
+  const link=document.createElement("a");
+  link.href="https://play.google.com/store/search?q="+encodeURIComponent(g[0])+"&c=apps";
+  link.target="_blank";
+  link.rel="noopener";
+  link.textContent="Find on Play Store";
 
- document.querySelectorAll(".cover img").forEach((img,i)=>{
-  const game=filtered[i];
-  const title=game[5];
-  const url="https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(title);
+  info.append(title,desc,tag,link);
+  card.append(cover,info);
+  grid.appendChild(card);
 
-  fetch(url)
-   .then(response=>{if(!response.ok)throw new Error("Image unavailable");return response.json()})
-   .then(data=>{
-    if(data.thumbnail&&data.thumbnail.source){
-     img.src=data.thumbnail.source;
-     img.onload=()=>{
-      img.style.display="block";
-      img.nextElementSibling.style.display="none";
-     };
-    }
-   })
-   .catch(()=>{});
+  loadImage(g[4],img,emoji);
  });
+ if(filtered.length===0)grid.innerHTML="<p>No games found. Try another search.</p>";
 }
 
-function filterGames(category,button){
- currentCategory=category;
- document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
- renderGames();
+async function loadImage(title,img,emoji){
+ try{
+  const url="https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(title.replaceAll(" ","_"));
+  const response=await fetch(url);
+  if(!response.ok)return;
+  const data=await response.json();
+  const src=data.thumbnail?.source||data.originalimage?.source;
+  if(!src)return;
+
+  img.onload=()=>{
+   img.style.display="block";
+   emoji.style.display="none";
+  };
+  img.onerror=()=>{img.style.display="none";};
+  img.src=src;
+
+  if(img.complete&&img.naturalWidth>0){
+   img.style.display="block";
+   emoji.style.display="none";
+  }
+ }catch(error){
+  console.log("Image unavailable:",title,error);
+ }
 }
+
 renderGames();
 </script>
 </body>
