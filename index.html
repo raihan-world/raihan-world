@@ -1,13 +1,16 @@
 
 <!DOCTYPE html>
-<>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Raihan World</title>
 
 <style>
 * {
   box-sizing: border-box;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -23,21 +26,23 @@ nav {
   color: #00e5ff;
   font-size: 23px;
   font-weight: bold;
+  text-align: center;
 }
 
 .hero {
   text-align: center;
   padding: 75px 20px;
+  background: linear-gradient(135deg, #101a35, #172b48);
 }
 
 h1 {
-  font-size: 38px;
+  font-size: 34px;
   color: #00e5ff;
 }
 
 .hero p {
   color: #bbb;
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
 button {
@@ -46,34 +51,133 @@ button {
   padding: 14px 25px;
   border-radius: 8px;
   font-weight: bold;
+  cursor: pointer;
 }
 
 .container {
-  padding: 20px;
+  padding: 25px 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.section-title {
+  text-align: center;
+  color: #00e5ff;
+  margin-bottom: 12px;
+}
+
+.intro {
+  text-align: center;
+  color: #bbb;
+  line-height: 1.7;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
 }
 
 .card {
   background: #151d32;
   padding: 22px;
-  margin: 15px 0;
-  border-radius: 12px;
+  border-radius: 14px;
+  border: 1px solid #263651;
 }
 
 .card h2 {
   color: #00e5ff;
 }
 
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.game-card {
+  background: #151d32;
+  border-radius: 15px;
+  overflow: hidden;
+  border: 1px solid #263651;
+  transition: 0.3s;
+}
+
+.game-card:hover {
+  transform: translateY(-5px);
+  border-color: #00e5ff;
+}
+
+.game-art {
+  height: 145px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 65px;
+}
+
+.art1 { background: linear-gradient(135deg,#164e63,#312e81); }
+.art2 { background: linear-gradient(135deg,#92400e,#422006); }
+.art3 { background: linear-gradient(135deg,#166534,#052e16); }
+.art4 { background: linear-gradient(135deg,#7c3aed,#312e81); }
+.art5 { background: linear-gradient(135deg,#be185d,#581c87); }
+.art6 { background: linear-gradient(135deg,#0369a1,#172554); }
+.art7 { background: linear-gradient(135deg,#475569,#0f172a); }
+.art8 { background: linear-gradient(135deg,#0e7490,#164e63); }
+.art9 { background: linear-gradient(135deg,#b45309,#451a03); }
+.art10 { background: linear-gradient(135deg,#6d28d9,#1e1b4b); }
+
+.game-info {
+  padding: 18px;
+}
+
+.game-info h3 {
+  color: #00e5ff;
+  margin-top: 0;
+}
+
+.game-info p {
+  color: #bbb;
+  line-height: 1.6;
+  min-height: 65px;
+}
+
+.play-btn {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  color: #00131a;
+  background: #00e5ff;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
 footer {
   text-align: center;
   padding: 30px;
   color: #aaa;
+  background: #151d32;
+  margin-top: 40px;
+}
+
+@media(max-width:480px) {
+  h1 {
+    font-size: 28px;
+  }
+
+  .hero {
+    padding: 55px 15px;
+  }
 }
 </style>
 </head>
 
-<>
+<body>
 
-<nav>RAIHAN WORLD</nav>
+<nav>🌍 RAIHAN WORLD</nav>
+
 <section class="hero">
   <h1>Welcome to Raihan World!</h1>
   <p>Gaming, Technology & Creativity.</p>
@@ -82,137 +186,144 @@ footer {
   </button>
 </section>
 
-<section class="hero">
-  <h1>Explore My World</h1>
-  <p>Gaming, Technology & Creativity.</p>
-  <button onclick="document.getElementById('about').scrollIntoView()">
-    Explore More
-  </button>
-</section>
-
-
 <div class="container" id="about">
 
-  <div class="card">
-    <h2>🎮 Gaming</h2>
-    <p>Discover gaming tips, news and entertainment.</p>
-  </div>
+  <h2 class="section-title">Explore My World</h2>
 
-  <div class="card">
-    <h2>💻 Technology</h2>
-    <p>Explore technology and the digital world.</p>
-  </div>
+  <p class="intro">
+    Discover gaming, technology and creativity.
+    Welcome to my digital world!
+  </p>
 
-  <div class="card">
-    <h2>🎬 Creativity</h2>
-    <p>Discover creative ideas and amazing content.</p>
-  </div>
+  <div class="features">
 
+    <div class="card">
+      <h2>🎮 Gaming</h2>
+      <p>Discover gaming tips, games and entertainment.</p>
+    </div>
+
+    <div class="card">
+      <h2>💻 Technology</h2>
+      <p>Explore technology and the digital world.</p>
+    </div>
+
+    <div class="card">
+      <h2>🎬 Creativity</h2>
+      <p>Discover creative ideas and amazing content.</p>
+    </div>
+
+  </div>
 </div>
 
-<section class="container">
-  <div class="card">
-    <h2>🎮 Top 5 Free Adventure Games for Android</h2>
+<section class="container" id="top-games">
 
-    <p>
-      Looking for exciting adventure games?
-      Here are some games worth exploring.
-    </p>
+  <h1 class="section-title">🎮 Top 10 Adventure Games</h1>
 
-    <h3>1. Genshin Impact</h3>
-    <p>Explore a beautiful fantasy world.</p>
+  <p class="intro">
+    Explore amazing free Android games.
+    Choose your adventure and start playing!
+  </p>
 
-    <h3>2. Sky: Children of the Light</h3>
-    <p>Discover beautiful worlds and enjoy exploration.</p>
+  <div class="games">
 
-    <h3>3. Swordigo</h3>
-    <p>Enjoy an exciting action adventure.</p>
+    <div class="game-card">
+      <div class="game-art art1">🌌</div>
+      <div class="game-info">
+        <h3>1. Sky: Children of the Light</h3>
+        <p>Explore beautiful fantasy worlds and enjoy a peaceful adventure.</p>
+        <a class="play-btn" href="https://play.google.com/store/apps/details?id=com.tgc.sky.android" target="_blank" rel="noopener">Play Now ↗</a>
+      </div>
+    </div>
 
-    <h3>4. Alto's Odyssey</h3>
-    <p>Explore beautiful landscapes.</p>
+    <div class="game-card">
+      <div class="game-art art2">🏜️</div>
+      <div class="game-info">
+        <h3>2. Alto's Odyssey</h3>
+        <p>Enjoy a relaxing journey through beautiful desert landscapes.</p>
+        <a class="play-btn" href="https://play.google.com/store/apps/details?id=com.noodlecake.altosodyssey" target="_blank" rel="noopener">Play Now ↗</a>
+      </div>
+    </div>
 
-    <h3>5. Adventure Escape Mysteries</h3>
-    <p>Solve puzzles and discover stories.</p>
+    <div class="game-card">
+      <div class="game-art art3">⚔️</div>
+      <div class="game-info">
+        <h3>3. Swordigo</h3>
+        <p>Explore a fantasy world filled with action and adventure.</p>
+        <a class="play-btn" href="https://play.google.com/store/search?q=Swordigo&c=apps" target="_blank" rel="noopener">Play Now ↗</a>
+      </div>
+    </div>
 
-    <p>Thanks for visiting Raihan World!</p>
+    <div class="game-card">
+      <div class="game-art art4">🐉</div>
+      <div class="game-info">
+        <h3>4. Genshin Impact</h3>
+        <p>Discover a huge fantasy world and an exciting story.</p>
+        <a class="play-btn" href="https://play.google.com/store/search?q=Genshin%20Impact&c=apps" target="_blank" rel="noopener">Play Now ↗</a>
+      </div>
+    </div>
+
+    <div class="game-card">
+      <div class="game-art art5">⚡</div>
+      <div class="game-info">
+        <h3>5. Pokémon GO</h3>
+        <p>Discover Pokémon and explore the world around you.</p>
+        <a class="play-btn" href="https://play.google.com/store/search?q=Pokemon%20GO&c=apps" target="_blank" rel="noopener">Play Now ↗</a>
+      </div>
+    </div>
+
+    <div class="game-card">
+      <div class="game-art art6">🧱</div>
+      <div class="game-info">
+        <h3>6. Roblox</h3>
+        <p>Discover thousands of creative gaming experiences.</p>
+        <a class="play-btn" href="https://play.google.com/store/search?q=Roblox&c=apps" target="_blank" rel="noopener">Play Now ↗</a>
+      </div>
+    </div>
+
+    <div class="game-card">
+      <div class="game-art art7">🤖</div>
+      <div class="game-info">
+        <h3>7. Mekorama</h3>
+        <p>Guide a little robot through creative 3D puzzles.</p>
+        <a class="play-btn" href="https://play.google.com/store/search?q=Mekorama&c=apps" target="_blank" rel="noopener">Play Now ↗</a>
+      </div>
+    </div>
+
+    <div class="game-card">
+      <div class="game-art art8">🏎️</div>
+      <div class="game-info">
+        <h3>8. DATA WING</h3>
+        <p>Enjoy neon visuals, racing challenges and a story.</p>
+        <a class="play-btn" href="https://play.google.com/store/search?q=DATA%20WING&c=apps" target="_blank" rel="noopener">Play Now ↗</a>
+      </div>
+    </div>
+
+    <div class="game-card">
+      <div class="game-art art9">🥷</div>
+      <div class="game-info">
+        <h3>9. Ninja Tobu</h3>
+        <p>Test your timing in a fast-paced ninja adventure.</p>
+        <a class="play-btn" href="https://play.google.com/store/search?q=Ninja%20Tobu&c=apps" target="_blank" rel="noopener">Play Now ↗</a>
+      </div>
+    </div>
+
+    <div class="game-card">
+      <div class="game-art art10">🔍</div>
+      <div class="game-info">
+        <h3>10. Adventure Escape Mysteries</h3>
+        <p>Solve mysteries and discover exciting puzzle stories.</p>
+        <a class="play-btn" href="https://play.google.com/store/search?q=Adventure%20Escape%20Mysteries&c=apps" target="_blank" rel="noopener">Play Now ↗</a>
+      </div>
+    </div>
+
   </div>
+
 </section>
 
-<footer>
-  © 2026 Raihan World
-</footer>
 <footer>
   © 2026 RAIHAN WORLD
+  <p>Gaming • Technology • Creativity</p>
 </footer>
-
-<section id="top-games" style="padding:30px 20px; color:white; background:#111827; font-family:Arial,sans-serif;">
-
-  <h1 style="color:#00e5ff; text-align:center;">
-    Top 10 Best Free Adventure Games for Android in 2026
-  </h1>
-
-  <p style="line-height:1.8; color:#ddd;">
-    Looking for exciting adventure games on Android? Here are 10 games
-    worth exploring. Whether you enjoy open worlds, puzzles, exploration
-    or action, this list has something for you.
-  </p>
-
-  <h2>1. Sky: Children of the Light</h2>
-  <p>Explore beautiful fantasy worlds, solve puzzles and discover a peaceful adventure with other players.</p>
-  <a href="https://play.google.com/store/apps/details?id=com.tgc.sky.android" target="_blank">View on Google Play</a>
-
-  <h2>2. Alto's Odyssey</h2>
-  <p>Enjoy a relaxing journey across beautiful deserts, mysterious temples and amazing landscapes.</p>
-  <a href="https://play.google.com/store/apps/details?id=com.noodlecake.altosodyssey" target="_blank">View on Google Play</a>
-
-  <h2>3. Swordigo</h2>
-  <p>Explore a fantasy world, discover hidden places and enjoy classic platform adventure gameplay.</p>
-  <a href="https://play.google.com/store/search?q=Swordigo&c=apps" target="_blank">Find on Google Play</a>
-
-  <h2>4. Genshin Impact</h2>
-  <p>Discover a huge fantasy world, meet different characters and experience an exciting story.</p>
-  <a href="https://play.google.com/store/search?q=Genshin%20Impact&c=apps" target="_blank">Find on Google Play</a>
-
-  <h2>5. Pokémon GO</h2>
-  <p>Explore the world around you and discover Pokémon through a location-based adventure.</p>
-  <a href="https://play.google.com/store/search?q=Pokemon%20GO&c=apps" target="_blank">Find on Google Play</a>
-
-  <h2>6. Roblox</h2>
-  <p>Discover thousands of player-created experiences, including adventure and exploration games.</p>
-  <a href="https://play.google.com/store/search?q=Roblox&c=apps" target="_blank">Find on Google Play</a>
-
-  <h2>7. Mekorama</h2>
-  <p>Guide a little robot through creative 3D puzzle levels and explore clever environments.</p>
-  <a href="https://play.google.com/store/search?q=Mekorama&c=apps" target="_blank">Find on Google Play</a>
-
-  <h2>8. DATA WING</h2>
-  <p>Enjoy a stylish story-driven experience with exciting racing challenges and neon visuals.</p>
-  <a href="https://play.google.com/store/search?q=DATA%20WING&c=apps" target="_blank">Find on Google Play</a>
-
-  <h2>9. Ninja Tobu</h2>
-  <p>Test your timing and skills in a fast-paced ninja platform adventure.</p>
-  <a href="https://play.google.com/store/search?q=Ninja%20Tobu&c=apps" target="_blank">Find on Google Play</a>
-
-  <h2>10. Adventure Escape Mysteries</h2>
-  <p>Solve mysteries, explore interesting locations and uncover stories through puzzles.</p>
-  <a href="https://play.google.com/store/search?q=Adventure%20Escape%20Mysteries&c=apps" target="_blank">Find on Google Play</a>
-
-  <hr style="border-color:#444; margin:25px 0;">
-
-  <h2>Final Thoughts</h2>
-  <p style="line-height:1.8; color:#ddd;">
-    Every game offers a different experience. Choose the one that matches
-    your interests, check its device requirements and review its current
-    price and in-app purchases before installing.
-  </p>
-
-  <p style="color:#00e5ff; text-align:center;">
-    More gaming guides coming soon on RAIHAN WORLD!
-  </p>
-
-</section>
 
 </body>
 </html>
-
-  
