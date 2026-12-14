@@ -9,35 +9,36 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
 body{background:#070d19;color:white;font-family:Arial,sans-serif}
-header{background:#0c1729;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;border-bottom:1px solid #123e60}
-.logo{color:#00d9ff;font-size:25px;font-weight:bold;letter-spacing:2px}
-nav{display:flex;gap:17px;flex-wrap:wrap}
+header{background:#0c1729;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;border-bottom:1px solid #123e60}
+.logo{color:#00d9ff;font-size:24px;font-weight:bold;letter-spacing:2px}
+nav{display:flex;gap:15px;flex-wrap:wrap}
 nav a{color:white;text-decoration:none;font-size:14px}
 nav a:hover{color:#00d9ff}
-.hero{text-align:center;padding:90px 20px;background:radial-gradient(circle at top,#123e65,transparent 60%),#081426}
-.hero h1{font-size:clamp(35px,7vw,65px);margin-bottom:20px}
+.hero{text-align:center;padding:85px 20px;background:radial-gradient(circle at top,#123e65,transparent 60%),#081426}
+.hero h1{font-size:clamp(35px,7vw,60px);margin:20px 0}
 .hero span{color:#00d9ff;text-shadow:0 0 20px #00aaff}
 .hero p{color:#b6c8df;line-height:1.8}
 .btn{display:inline-block;margin-top:25px;padding:14px 25px;background:#00cfff;color:#07101f;text-decoration:none;border-radius:8px;font-weight:bold}
-section{padding:60px 7%;text-align:center}
+section{padding:55px 7%;text-align:center}
 .title{color:#00d9ff;font-size:29px;margin-bottom:15px}
-.desc{color:#9eb2cb;margin-bottom:25px}
-.search{width:100%;max-width:450px;padding:15px;margin:10px auto 30px;display:block;background:#101e33;border:1px solid #00d9ff;border-radius:10px;color:white;font-size:16px;outline:none}
+.desc{color:#9eb2cb;margin-bottom:25px;line-height:1.7}
+.search{width:100%;max-width:500px;padding:16px;margin:10px auto 25px;display:block;background:#101e33;border:1px solid #00d9ff;border-radius:10px;color:white;font-size:16px;outline:none}
 .categories{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px}
-.categories button{background:#12243c;color:#00d9ff;border:1px solid #245276;padding:10px 18px;border-radius:20px;cursor:pointer}
-.categories button:hover{background:#00cfff;color:#07101f}
+.categories button{background:#12243c;color:#00d9ff;border:1px solid #245276;padding:11px 18px;border-radius:25px;cursor:pointer}
+.categories button:hover,.categories button.active{background:#00cfff;color:#07101f}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
-.card{background:linear-gradient(145deg,#14233b,#0b1425);border:1px solid #1b4261;border-radius:14px;padding:27px 20px;text-align:left;transition:.3s}
+.card{background:linear-gradient(145deg,#14233b,#0b1425);border:1px solid #1b4261;border-radius:14px;padding:24px 20px;text-align:left;transition:.3s}
 .card:hover{transform:translateY(-6px);border-color:#00d9ff;box-shadow:0 0 18px #00d9ff33}
-.card .emoji{font-size:35px}
-.card h3{color:#00d9ff;margin:14px 0}
+.card .emoji{font-size:36px}
+.card h3{color:#00d9ff;margin:13px 0}
 .card p{color:#b4c5db;line-height:1.7;font-size:14px}
-.card a{display:inline-block;margin-top:15px;color:#00d9ff;text-decoration:none}
-.no-result{color:#ffb8b8;padding:20px;display:none}
+.tag{display:inline-block;font-size:11px;color:#00d9ff;background:#10314a;padding:6px 10px;border-radius:15px;margin-top:12px}
+.card a{display:block;text-align:center;background:#00cfff;color:#07101f;padding:11px;margin-top:17px;border-radius:7px;text-decoration:none;font-weight:bold;font-size:13px}
+.no-result{display:none;color:#ffb8b8;padding:20px}
 .about{background:#0d192c}
 footer{padding:30px;text-align:center;background:#050a12;color:#8499b3;line-height:2}
 footer span{color:#00d9ff}
-@media(max-width:600px){header{justify-content:center}nav{justify-content:center}.hero{padding:70px 18px}}
+@media(max-width:600px){header{justify-content:center}nav{justify-content:center}.hero{padding:65px 18px}}
 </style>
 </head>
 
@@ -55,66 +56,38 @@ footer span{color:#00d9ff}
 </header>
 
 <div class="hero" id="home">
-<p style="color:#00d9ff;letter-spacing:3px;margin-bottom:20px">WELCOME TO MY DIGITAL WORLD</p>
+<p style="color:#00d9ff;letter-spacing:3px">WELCOME TO MY DIGITAL WORLD</p>
 <h1>EXPLORE THE <span>FUTURE.</span></h1>
-<p>Gaming, Technology and Creativity.<br>Discover new ideas and explore digital worlds.</p>
-<a href="#gaming" class="btn">EXPLORE NOW →</a>
+<p>Gaming, Technology and Creativity.<br>Discover your next favourite game.</p>
+<a href="#gaming" class="btn">EXPLORE GAMES →</a>
 </div>
 
 <section id="gaming">
-<h2 class="title">🎮 GAMING ZONE</h2>
-<p class="desc">Discover games and explore new adventures.</p>
+<h2 class="title">🎮 GAME DISCOVERY HUB</h2>
+<p class="desc">Find Android games and mobile alternatives to popular PC games.</p>
 
-<input class="search" type="text" id="gameSearch" placeholder="🔍 Search your favourite game..." onkeyup="searchGames()">
+<input class="search" id="gameSearch" placeholder="🔍 Search GTA, PUBG, Minecraft..." oninput="showGames()">
 
 <div class="categories">
-<button onclick="filterGames('all')">All Games</button>
-<button onclick="filterGames('adventure')">Adventure</button>
-<button onclick="filterGames('action')">Action</button>
-<button onclick="filterGames('story')">Story</button>
+<button class="active" onclick="filterGames('all',this)">All Games</button>
+<button onclick="filterGames('action',this)">Action</button>
+<button onclick="filterGames('adventure',this)">Adventure</button>
+<button onclick="filterGames('racing',this)">Racing</button>
+<button onclick="filterGames('story',this)">Story</button>
+<button onclick="filterGames('survival',this)">Survival</button>
 </div>
 
-<div class="cards" id="gameCards">
-
-<div class="card game" data-category="adventure">
-<div class="emoji">🗺️</div>
-<h3>Adventure Games</h3>
-<p>Explore mysterious worlds and exciting adventures.</p>
-<a href="https://play.google.com/store/search?q=adventure%20games&c=apps" target="_blank">Explore Games →</a>
-</div>
-
-<div class="card game" data-category="action">
-<div class="emoji">🎯</div>
-<h3>Action Games</h3>
-<p>Discover exciting action and battle games.</p>
-<a href="https://play.google.com/store/search?q=action%20games&c=apps" target="_blank">Explore Games →</a>
-</div>
-
-<div class="card game" data-category="story">
-<div class="emoji">📖</div>
-<h3>Story Games</h3>
-<p>Experience games with amazing stories and characters.</p>
-<a href="https://play.google.com/store/search?q=story%20games&c=apps" target="_blank">Explore Games →</a>
-</div>
-
-<div class="card game" data-category="action">
-<div class="emoji">🔥</div>
-<h3>Free Fire</h3>
-<p>Discover the world of battle royale gaming.</p>
-<a href="https://play.google.com/store/search?q=free%20fire&c=apps" target="_blank">Explore Game →</a>
-</div>
-
-</div>
-<p class="no-result" id="noResult">No games found. Try another search!</p>
+<div class="cards" id="gameCards"></div>
+<p class="no-result" id="noResult">No games found. Try another name!</p>
 </section>
 
 <section id="technology">
 <h2 class="title">💻 TECHNOLOGY HUB</h2>
 <p class="desc">Discover the future of technology.</p>
 <div class="cards">
-<div class="card"><div class="emoji">📱</div><h3>Gadgets</h3><p>Explore smartphones and modern gadgets.</p></div>
-<div class="card"><div class="emoji">🤖</div><h3>Artificial Intelligence</h3><p>Discover AI tools and new possibilities.</p></div>
-<div class="card"><div class="emoji">🌐</div><h3>Digital World</h3><p>Learn about websites, internet and technology.</p></div>
+<div class="card"><div class="emoji">📱</div><h3>Smartphones</h3><p>Explore mobile phones and useful gadgets.</p></div>
+<div class="card"><div class="emoji">🤖</div><h3>AI Tools</h3><p>Discover artificial intelligence and creativity.</p></div>
+<div class="card"><div class="emoji">🌐</div><h3>Digital World</h3><p>Learn about websites and internet technology.</p></div>
 </div>
 </section>
 
@@ -122,8 +95,8 @@ footer span{color:#00d9ff}
 <h2 class="title">🎬 CREATIVE WORLD</h2>
 <p class="desc">Ideas become reality through creativity.</p>
 <div class="cards">
-<div class="card"><div class="emoji">🎥</div><h3>Video Editing</h3><p>Explore creative editing and cinematic ideas.</p></div>
-<div class="card"><div class="emoji">✨</div><h3>AI Creativity</h3><p>Discover new creative possibilities with AI.</p></div>
+<div class="card"><div class="emoji">🎥</div><h3>Video Editing</h3><p>Discover editing and cinematic creativity.</p></div>
+<div class="card"><div class="emoji">✨</div><h3>AI Creativity</h3><p>Explore new creative possibilities with AI.</p></div>
 </div>
 </section>
 
@@ -138,29 +111,72 @@ footer span{color:#00d9ff}
 </footer>
 
 <script>
-function searchGames(){
-const input=document.getElementById("gameSearch").value.toLowerCase();
-const games=document.querySelectorAll(".game");
-let count=0;
-games.forEach(game=>{
-const match=game.innerText.toLowerCase().includes(input);
-game.style.display=match?"block":"none";
-if(match)count++;
-});
-document.getElementById("noResult").style.display=count===0?"block":"none";
+const games = [
+{name:"PUBG Mobile",emoji:"🎯",category:"action",desc:"Battle royale action and survival.",pc:"PUBG PC",search:"PUBG Mobile"},
+{name:"Free Fire MAX",emoji:"🔥",category:"action",desc:"Fast-paced mobile battle royale.",pc:"PUBG PC",search:"Free Fire MAX"},
+{name:"Call of Duty Mobile",emoji:"🔫",category:"action",desc:"Multiplayer shooting and battle royale.",pc:"Call of Duty PC",search:"Call of Duty Mobile"},
+{name:"Minecraft",emoji:"🧱",category:"adventure",desc:"Build, explore and survive in a block world.",pc:"Minecraft PC",search:"Minecraft"},
+{name:"Roblox",emoji:"🎮",category:"adventure",desc:"Explore millions of user-created experiences.",pc:"Roblox PC",search:"Roblox"},
+{name:"Gangstar Vegas",emoji:"🚗",category:"action",desc:"Open-world crime and driving adventure.",pc:"GTA V",search:"Gangstar Vegas"},
+{name:"Payback 2",emoji:"💥",category:"action",desc:"Open-world action with exciting missions.",pc:"GTA V",search:"Payback 2"},
+{name:"CarX Street",emoji:"🏎️",category:"racing",desc:"Open-world street racing experience.",pc:"Forza Horizon",search:"CarX Street"},
+{name:"Asphalt Legends",emoji:"🏁",category:"racing",desc:"High-speed arcade racing.",pc:"Forza Horizon",search:"Asphalt Legends"},
+{name:"GRID Autosport",emoji:"🏎️",category:"racing",desc:"Realistic racing on mobile.",pc:"Forza Motorsport",search:"GRID Autosport"},
+{name:"Genshin Impact",emoji:"⚔️",category:"adventure",desc:"Explore a beautiful fantasy open world.",pc:"PC RPG Games",search:"Genshin Impact"},
+{name:"Wuthering Waves",emoji:"🌊",category:"adventure",desc:"Open-world action RPG adventure.",pc:"PC Action RPG",search:"Wuthering Waves"},
+{name:"Sky: Children of the Light",emoji:"🕊️",category:"adventure",desc:"Explore a beautiful world with friends.",pc:"Adventure PC Games",search:"Sky Children of the Light"},
+{name:"Life is Strange",emoji:"📖",category:"story",desc:"A choice-driven narrative adventure.",pc:"Story PC Games",search:"Life is Strange"},
+{name:"The Walking Dead",emoji:"🧟",category:"story",desc:"Story-based survival adventure.",pc:"The Walking Dead PC",search:"The Walking Dead Telltale"},
+{name:"Oxenfree",emoji:"👻",category:"story",desc:"Mystery and supernatural storytelling.",pc:"Oxenfree PC",search:"Oxenfree"},
+{name:"Terraria",emoji:"⛏️",category:"adventure",desc:"Explore, craft and fight in a 2D world.",pc:"Terraria PC",search:"Terraria"},
+{name:"Stardew Valley",emoji:"🌾",category:"story",desc:"Build a farm and enjoy countryside life.",pc:"Stardew Valley PC",search:"Stardew Valley"},
+{name:"ARK: Ultimate Mobile Edition",emoji:"🦖",category:"survival",desc:"Survive among prehistoric creatures.",pc:"ARK Survival Evolved",search:"ARK Ultimate Mobile Edition"},
+{name:"Last Day on Earth",emoji:"🧟",category:"survival",desc:"Survive in a challenging post-apocalyptic world.",pc:"Survival PC Games",search:"Last Day on Earth"},
+{name:"Don't Starve",emoji:"🔥",category:"survival",desc:"Survive in a strange and mysterious world.",pc:"Don't Starve PC",search:"Don't Starve"},
+{name:"World of Tanks Blitz",emoji:"🛡️",category:"action",desc:"Team-based mobile tank battles.",pc:"World of Tanks PC",search:"World of Tanks Blitz"},
+{name:"Modern Combat 5",emoji:"🎖️",category:"action",desc:"Mobile military shooting action.",pc:"Battlefield PC",search:"Modern Combat 5"},
+{name:"Real Racing 3",emoji:"🏆",category:"racing",desc:"Realistic cars and racing circuits.",pc:"Forza Motorsport",search:"Real Racing 3"},
+{name:"Need for Speed No Limits",emoji:"🚘",category:"racing",desc:"Street racing and car customization.",pc:"Need for Speed PC",search:"Need for Speed No Limits"},
+{name:"Alien: Isolation",emoji:"👽",category:"survival",desc:"A suspenseful survival horror experience.",pc:"Alien Isolation PC",search:"Alien Isolation"},
+{name:"Little Nightmares",emoji:"🌑",category:"adventure",desc:"A mysterious puzzle-platform adventure.",pc:"Little Nightmares PC",search:"Very Little Nightmares"},
+{name:"Hitman Sniper",emoji:"🎯",category:"action",desc:"Strategic sniper missions.",pc:"Hitman PC",search:"Hitman Sniper"},
+{name:"Bully: Anniversary Edition",emoji:"🏫",category:"story",desc:"An open-world school adventure.",pc:"Bully PC",search:"Bully Anniversary Edition"},
+{name:"Max Payne Mobile",emoji:"🌃",category:"action",desc:"Classic cinematic action adventure.",pc:"Max Payne PC",search:"Max Payne Mobile"}
+];
+
+let currentCategory = "all";
+
+function renderGames(){
+ const query = document.getElementById("gameSearch").value.toLowerCase().trim();
+ const filtered = games.filter(g=>{
+   const matchesCategory = currentCategory==="all" || g.category===currentCategory;
+   const matchesSearch = [g.name,g.pc,g.desc,g.category].join(" ").toLowerCase().includes(query);
+   return matchesCategory && matchesSearch;
+ });
+
+ document.getElementById("gameCards").innerHTML = filtered.map(g=>`
+ <div class="card">
+ <div class="emoji">${g.emoji}</div>
+ <h3>${g.name}</h3>
+ <p>${g.desc}</p>
+ <span class="tag">Mobile game</span>
+ <p style="margin-top:12px">PC inspiration: ${g.pc}</p>
+ <a href="https://play.google.com/store/search?q=${encodeURIComponent(g.search)}&c=apps" target="_blank" rel="noopener">Find on Play Store →</a>
+ </div>`).join("");
+
+ document.getElementById("noResult").style.display=filtered.length?"none":"block";
 }
 
-function filterGames(category){
-const games=document.querySelectorAll(".game");
-let count=0;
-games.forEach(game=>{
-const match=category==="all"||game.dataset.category===category;
-game.style.display=match?"block":"none";
-if(match)count++;
-});
-document.getElementById("gameSearch").value="";
-document.getElementById("noResult").style.display=count===0?"block":"none";
+function showGames(){renderGames();}
+
+function filterGames(category,button){
+ currentCategory=category;
+ document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ renderGames();
 }
+
+renderGames();
 </script>
 
 </body>
