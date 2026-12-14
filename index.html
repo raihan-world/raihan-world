@@ -4,44 +4,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RAIHAN WORLD</title>
+<title>RAIHAN WORLD | Gaming & Technology</title>
 
 <style>
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  scroll-behavior: smooth;
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background: #080e1c;
+  background: #070d19;
   color: white;
+  font-family: Arial, sans-serif;
 }
 
 header {
-  padding: 22px;
-  background: #101b32;
-  text-align: center;
-  border-bottom: 2px solid #00cfff;
+  background: #0c1729;
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  border-bottom: 1px solid #123e60;
 }
 
-header h1 {
+.logo {
   color: #00d9ff;
-  font-size: 30px;
+  font-size: 25px;
+  font-weight: bold;
   letter-spacing: 2px;
 }
 
 nav {
-  background: #111d35;
-  padding: 15px;
-  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
 }
 
 nav a {
-  color: white;
+  color: #dcecff;
   text-decoration: none;
-  margin: 10px;
   font-size: 14px;
 }
 
@@ -50,66 +55,100 @@ nav a:hover {
 }
 
 .hero {
+  min-height: 490px;
+  padding: 100px 20px;
   text-align: center;
-  padding: 85px 20px;
-  background: linear-gradient(135deg,#101d38,#063d63);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background:
+  radial-gradient(circle at top, #123e65, transparent 60%),
+  linear-gradient(135deg,#081426,#07101f);
 }
 
-.hero h2 {
-  font-size: 36px;
-  margin-bottom: 15px;
-}
-
-.hero span {
+.tag {
   color: #00d9ff;
+  border: 1px solid #00d9ff;
+  padding: 9px 18px;
+  border-radius: 30px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(35px, 7vw, 65px);
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: #00d9ff;
+  text-shadow: 0 0 25px #008cff;
 }
 
 .hero p {
-  color: #c4d5e9;
-  line-height: 1.7;
+  color: #b6c8df;
+  line-height: 1.8;
+  max-width: 550px;
 }
 
 .btn {
-  display: inline-block;
-  margin-top: 25px;
-  padding: 13px 25px;
+  margin-top: 30px;
+  padding: 15px 30px;
   background: #00cfff;
-  color: #06101e;
+  color: #07101f;
   text-decoration: none;
   border-radius: 8px;
   font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  box-shadow: 0 0 25px #00cfff;
+  transform: translateY(-3px);
 }
 
 section {
-  padding: 45px 20px;
+  padding: 65px 7%;
   text-align: center;
 }
 
-section h2 {
+.section-title {
   color: #00d9ff;
-  margin-bottom: 25px;
-  font-size: 27px;
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.section-desc {
+  color: #9eb2cb;
+  margin-bottom: 35px;
 }
 
 .cards {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 22px;
 }
 
 .card {
-  background: #151f35;
-  padding: 28px 20px;
-  width: 280px;
-  border: 1px solid #203c5c;
-  border-radius: 12px;
+  background: linear-gradient(145deg,#14233b,#0b1425);
+  border: 1px solid #1b4261;
+  border-radius: 14px;
+  padding: 35px 22px;
+  text-align: left;
   transition: 0.3s;
 }
 
 .card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-7px);
   border-color: #00d9ff;
+  box-shadow: 0 0 20px #006b9c55;
+}
+
+.card .emoji {
+  font-size: 35px;
+  margin-bottom: 20px;
 }
 
 .card h3 {
@@ -118,19 +157,21 @@ section h2 {
 }
 
 .card p {
-  color: #bdcce0;
-  line-height: 1.6;
+  color: #b4c5db;
+  line-height: 1.7;
+  font-size: 14px;
 }
 
 .about {
-  background: #101a2d;
+  background: #0d192c;
 }
 
 footer {
-  padding: 25px;
+  padding: 30px 15px;
+  background: #050a12;
   text-align: center;
-  background: #050a14;
-  color: #9aadc4;
+  color: #8499b3;
+  line-height: 2;
 }
 
 footer span {
@@ -138,17 +179,17 @@ footer span {
 }
 
 @media(max-width:600px) {
-  .hero h2 {
-    font-size: 29px;
+  header {
+    justify-content: center;
+    text-align: center;
   }
 
-  nav a {
-    display: inline-block;
-    margin: 7px;
+  nav {
+    justify-content: center;
   }
 
-  .card {
-    width: 100%;
+  .hero {
+    padding: 75px 18px;
   }
 }
 </style>
@@ -157,61 +198,105 @@ footer span {
 <body>
 
 <header>
-  <h1>RAIHAN WORLD</h1>
-  <p>Gaming • Technology • Creativity</p>
+  <div class="logo">RAIHAN WORLD.</div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#gaming">Gaming</a>
+    <a href="#technology">Technology</a>
+    <a href="#creativity">Creativity</a>
+    <a href="#about">About</a>
+  </nav>
 </header>
 
-<nav>
-  <a href="#home">Home</a>
-  <a href="#gaming">Gaming</a>
-  <a href="#technology">Technology</a>
-  <a href="#about">About</a>
-</nav>
-
 <div class="hero" id="home">
-  <h2>WELCOME TO <span>RAIHAN WORLD</span></h2>
+  <div class="tag">WELCOME TO MY DIGITAL WORLD</div>
+
+  <h1>EXPLORE THE <span>FUTURE.</span></h1>
+
   <p>
-    Explore Gaming, Technology and Creativity.<br>
-    A world of ideas, entertainment and innovation.
+    Gaming, Technology and Creativity.
+    Discover new ideas, explore digital worlds
+    and experience something different.
   </p>
-  <a class="btn" href="#gaming">Explore Now</a>
+
+  <a href="#gaming" class="btn">EXPLORE NOW →</a>
 </div>
 
 <section id="gaming">
-  <h2>🎮 GAMING WORLD</h2>
+  <h2 class="section-title">🎮 GAMING ZONE</h2>
+  <p class="section-desc">Enter the world of gaming and adventure.</p>
+
   <div class="cards">
     <div class="card">
+      <div class="emoji">🎯</div>
       <h3>Free Fire</h3>
-      <p>Gaming videos, gameplay, funny moments and exciting content.</p>
+      <p>Gameplay, exciting moments and gaming content.</p>
     </div>
 
     <div class="card">
+      <div class="emoji">🕹️</div>
+      <h3>Adventure Games</h3>
+      <p>Discover amazing story and adventure games.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🔥</div>
       <h3>Gaming Shorts</h3>
-      <p>Discover entertaining gaming shorts and creative edits.</p>
+      <p>Funny clips, highlights and entertaining edits.</p>
     </div>
   </div>
 </section>
 
 <section id="technology">
-  <h2>💻 TECHNOLOGY</h2>
+  <h2 class="section-title">💻 TECHNOLOGY HUB</h2>
+  <p class="section-desc">Explore the world of modern technology.</p>
+
   <div class="cards">
     <div class="card">
-      <h3>Tech World</h3>
-      <p>Explore technology, gadgets and useful digital knowledge.</p>
+      <div class="emoji">📱</div>
+      <h3>Gadgets</h3>
+      <p>Explore smartphones and exciting gadgets.</p>
     </div>
 
     <div class="card">
-      <h3>AI & Innovation</h3>
-      <p>Discover artificial intelligence and amazing new ideas.</p>
+      <div class="emoji">🤖</div>
+      <h3>Artificial Intelligence</h3>
+      <p>Discover AI tools and creative possibilities.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🌐</div>
+      <h3>Digital World</h3>
+      <p>Learn about websites, internet and technology.</p>
+    </div>
+  </div>
+</section>
+
+<section id="creativity">
+  <h2 class="section-title">🎬 CREATIVE WORLD</h2>
+  <p class="section-desc">Ideas become reality through creativity.</p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">🎥</div>
+      <h3>Video Editing</h3>
+      <p>Creative edits and cinematic videos.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">✨</div>
+      <h3>AI Creativity</h3>
+      <p>Explore creative projects powered by AI.</p>
     </div>
   </div>
 </section>
 
 <section class="about" id="about">
-  <h2>ABOUT RAIHAN WORLD</h2>
-  <p>
-    RAIHAN WORLD is a personal digital platform
-    dedicated to Gaming, Technology and Creativity.
+  <h2 class="section-title">ABOUT RAIHAN WORLD</h2>
+  <p class="section-desc">
+    A personal digital platform built around Gaming,
+    Technology and Creativity.
     <br><br>
     Dream Big. Create More. Keep Exploring.
   </p>
@@ -219,7 +304,7 @@ footer span {
 
 <footer>
   <p>© 2026 <span>RAIHAN WORLD</span></p>
-  <p>Made with passion by Raihan</p>
+  <p>Made with passion by Raihan.</p>
 </footer>
 
 </body>
