@@ -4,369 +4,153 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RAIHAN WORLD | Gaming & Technology</title>
-
+<title>RAIHAN WORLD</title>
 <style>
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-scroll-behavior:smooth;
-}
-
-body{
-background:#080f20;
-color:white;
-font-family:Arial,sans-serif;
-}
-
-header{
-background:#111d36;
-padding:20px;
-text-align:center;
-border-bottom:2px solid #00d9ff;
-}
-
-header h1{
-color:#00e5ff;
-font-size:30px;
-}
-
-nav{
-display:flex;
-justify-content:center;
-flex-wrap:wrap;
-gap:20px;
-padding:15px;
-background:#151d32;
-}
-
-nav a{
-color:white;
-text-decoration:none;
-font-weight:bold;
-}
-
-nav a:hover{
-color:#00e5ff;
-}
-
-.hero{
-text-align:center;
-padding:75px 15px;
-background:linear-gradient(135deg,#101a35,#173b65);
-}
-
-.hero h2{
-font-size:35px;
-color:#00e5ff;
-margin-bottom:15px;
-}
-
-.hero p{
-color:#ddd;
-margin-bottom:25px;
-}
-
-.btn{
-display:inline-block;
-padding:13px 25px;
-background:#00d9ff;
-color:#07101d;
-text-decoration:none;
-border-radius:8px;
-font-weight:bold;
-}
-
-.container{
-max-width:1100px;
-margin:auto;
-padding:40px 20px;
-}
-
-.section-title{
-text-align:center;
-font-size:27px;
-color:#00e5ff;
-margin-bottom:25px;
-}
-
-.cards{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:20px;
-}
-
-.card{
-background:#14213c;
-padding:22px;
-border:1px solid #263e60;
-border-radius:12px;
-text-align:center;
-transition:.3s;
-}
-
-.card:hover{
-transform:translateY(-5px);
-border-color:#00e5ff;
-}
-
-.card h3{
-color:#00e5ff;
-margin-bottom:12px;
-}
-
-.card p{
-color:#ccc;
-font-size:14px;
-line-height:1.6;
-margin-bottom:15px;
-}
-
-.card a{
-display:inline-block;
-color:#00e5ff;
-text-decoration:none;
-border:1px solid #00e5ff;
-padding:9px 16px;
-border-radius:6px;
-}
-
-.search-box{
-display:flex;
-gap:10px;
-max-width:600px;
-margin:20px auto;
-}
-
-.search-box input{
-flex:1;
-min-width:0;
-padding:14px;
-border-radius:7px;
-border:none;
-outline:none;
-}
-
-.search-box button{
-padding:14px;
-background:#00d9ff;
-border:none;
-border-radius:7px;
-font-weight:bold;
-}
-
-#searchResult{
-text-align:center;
-color:#00e5ff;
-margin-top:15px;
-}
-
-.about{
-text-align:center;
-line-height:1.8;
-color:#ddd;
-}
-
-footer{
-background:#111d36;
-text-align:center;
-padding:25px;
-color:#aaa;
-border-top:1px solid #00d9ff;
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial;background:#080f20;color:white}
+header{background:#111d36;padding:18px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #00d9ff}
+header h1{color:#00e5ff;font-size:23px}
+.menu-btn{font-size:25px;background:none;color:#00e5ff;border:0;cursor:pointer}
+.layout{display:flex;min-height:85vh}
+.sidebar{width:230px;background:#111d36;padding:20px;flex-shrink:0}
+.sidebar h3{color:#00e5ff;margin-bottom:20px}
+.sidebar a{display:block;color:white;text-decoration:none;padding:14px 10px;border-radius:7px;margin:5px 0}
+.sidebar a:hover{background:#203b60;color:#00e5ff}
+main{flex:1;padding:25px;min-width:0}
+.hero{background:linear-gradient(120deg,#12284b,#174c70);padding:40px 20px;text-align:center;border-radius:12px;margin-bottom:30px}
+.hero h2{color:#00e5ff;font-size:30px;margin-bottom:12px}
+.hero p{color:#ddd;line-height:1.6}
+.search{width:100%;max-width:600px;padding:15px;border:0;border-radius:8px;margin:20px 0;font-size:15px}
+.section{margin:35px 0;scroll-margin-top:20px}
+.section h2{color:#00e5ff;border-bottom:1px solid #24476b;padding-bottom:12px;margin-bottom:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:#14213c;border:1px solid #263e60;padding:20px;border-radius:12px}
+.card h3{color:#00e5ff;margin-bottom:10px}
+.card p{color:#ccc;line-height:1.6;font-size:14px}
+.card a{display:inline-block;color:#00e5ff;margin-top:14px;text-decoration:none}
+footer{text-align:center;background:#111d36;padding:25px;color:#aaa}
+@media(max-width:700px){
+.layout{display:block}
+.sidebar{display:none;width:100%}
+.sidebar.show{display:block}
+main{padding:15px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
 <h1>RAIHAN WORLD</h1>
-<p>Gaming, Technology & Creativity</p>
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
 </header>
 
-<nav>
-<a href="#home">Home</a>
-<a href="#games">Games</a>
-<a href="#search">Search</a>
-<a href="#technology">Technology</a>
-<a href="#about">About</a>
-</nav>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<h3>EXPLORE</h3>
+<a href="#home" onclick="closeMenu()">🏠 Home</a>
+<a href="#smartphones" onclick="closeMenu()">📱 Smartphones</a>
+<a href="#gaming" onclick="closeMenu()">🎮 Gaming</a>
+<a href="#technology" onclick="closeMenu()">💻 Technology</a>
+<a href="#ai" onclick="closeMenu()">🤖 AI Zone</a>
+<a href="#pc" onclick="closeMenu()">🖥️ PC & Laptops</a>
+<a href="#guides" onclick="closeMenu()">📚 How-To Guides</a>
+<a href="#about" onclick="closeMenu()">ℹ️ About Us</a>
+</aside>
 
+<main>
 <section class="hero" id="home">
-<h2>Explore My World</h2>
-<p>Welcome to Raihan World!</p>
-<a href="#games" class="btn">Explore More</a>
+<h2>WELCOME TO RAIHAN WORLD</h2>
+<p>Your destination for Gaming, Smartphones, Technology and AI.</p>
+<p>Discover. Learn. Explore.</p>
 </section>
 
-<section class="container" id="games">
-<h2 class="section-title">TOP 10 MOBILE GAMES</h2>
+<input class="search" id="search" oninput="searchContent()" placeholder="Search articles and categories...">
 
+<div id="results"></div>
+
+<section class="section" id="smartphones">
+<h2>📱 SMARTPHONES</h2>
 <div class="cards">
-
-<div class="card">
-<h3>Free Fire MAX</h3>
-<p>Battle Royale Gaming</p>
-<a href="https://play.google.com/store/search?q=Free%20Fire%20MAX&c=apps">Explore Game</a>
-</div>
-
-<div class="card">
-<h3>PUBG Mobile</h3>
-<p>Battle Royale Adventure</p>
-<a href="https://play.google.com/store/search?q=PUBG%20Mobile&c=apps">Explore Game</a>
-</div>
-
-<div class="card">
-<h3>Call of Duty Mobile</h3>
-<p>Action Shooting Game</p>
-<a href="https://play.google.com/store/search?q=Call%20of%20Duty%20Mobile&c=apps">Explore Game</a>
-</div>
-
-<div class="card">
-<h3>Minecraft</h3>
-<p>Survival and Creativity</p>
-<a href="https://play.google.com/store/search?q=Minecraft&c=apps">Explore Game</a>
-</div>
-
-<div class="card">
-<h3>Roblox</h3>
-<p>Explore Different Worlds</p>
-<a href="https://play.google.com/store/search?q=Roblox&c=apps">Explore Game</a>
-</div>
-
-<div class="card">
-<h3>GTA San Andreas</h3>
-<p>Open World Adventure</p>
-<a href="https://play.google.com/store/search?q=GTA%20San%20Andreas&c=apps">Explore Game</a>
-</div>
-
-<div class="card">
-<h3>Asphalt Legends</h3>
-<p>Racing Adventure</p>
-<a href="https://play.google.com/store/search?q=Asphalt%20Legends&c=apps">Explore Game</a>
-</div>
-
-<div class="card">
-<h3>eFootball</h3>
-<p>Football Gaming</p>
-<a href="https://play.google.com/store/search?q=eFootball&c=apps">Explore Game</a>
-</div>
-
-<div class="card">
-<h3>Shadow Fight 4</h3>
-<p>Fighting Adventure</p>
-<a href="https://play.google.com/store/search?q=Shadow%20Fight%204&c=apps">Explore Game</a>
-</div>
-
-<div class="card">
-<h3>Stumble Guys</h3>
-<p>Funny Multiplayer Game</p>
-<a href="https://play.google.com/store/search?q=Stumble%20Guys&c=apps">Explore Game</a>
-</div>
-
+<div class="card"><h3>Mobile Reviews</h3><p>Detailed smartphone reviews and features.</p><a href="https://www.google.com/search?q=smartphone+reviews">Explore Articles →</a></div>
+<div class="card"><h3>Phone Comparisons</h3><p>Compare smartphones and their specifications.</p><a href="https://www.google.com/search?q=smartphone+comparison">Explore Articles →</a></div>
+<div class="card"><h3>Buying Guides</h3><p>Find phones according to your budget.</p><a href="https://www.google.com/search?q=best+smartphones+buying+guide">Explore Articles →</a></div>
 </div>
 </section>
 
-<section class="container" id="search">
-<h2 class="section-title">GAME SEARCH ENGINE</h2>
-
-<p style="text-align:center;color:#ccc">
-Search mobile games and PC game information.
-</p>
-
-<div class="search-box">
-<input id="gameInput" type="text"
-placeholder="Search any game...">
-<button onclick="searchGame()">Search</button>
-</div>
-
-<div id="searchResult"></div>
-</section>
-
-<section class="container">
-<h2 class="section-title">PC GAMES & MOBILE ALTERNATIVES</h2>
-
+<section class="section" id="gaming">
+<h2>🎮 GAMING</h2>
 <div class="cards">
-
-<div class="card">
-<h3>GTA V</h3>
-<p>Mobile alternative: Gangstar Vegas</p>
-<a href="https://play.google.com/store/search?q=Gangstar%20Vegas&c=apps">Explore</a>
-</div>
-
-<div class="card">
-<h3>Valorant</h3>
-<p>Mobile alternative: Tactical FPS games</p>
-<a href="https://play.google.com/store/search?q=tactical%20FPS%20games&c=apps">Explore</a>
-</div>
-
-<div class="card">
-<h3>Forza Horizon</h3>
-<p>Mobile alternative: Racing games</p>
-<a href="https://play.google.com/store/search?q=mobile%20racing%20games&c=apps">Explore</a>
-</div>
-
-<div class="card">
-<h3>Red Dead Redemption</h3>
-<p>Mobile alternative: Open world adventure games</p>
-<a href="https://play.google.com/store/search?q=open%20world%20adventure%20games&c=apps">Explore</a>
-</div>
-
+<div class="card"><h3>Mobile Games</h3><p>Discover popular Android games.</p><a href="https://www.google.com/search?q=best+android+games">Explore Articles →</a></div>
+<div class="card"><h3>Game Reviews</h3><p>Read gaming reviews and experiences.</p><a href="https://www.google.com/search?q=game+reviews">Explore Articles →</a></div>
+<div class="card"><h3>Gaming Guides</h3><p>Tips and guides for gamers.</p><a href="https://www.google.com/search?q=gaming+guides">Explore Articles →</a></div>
 </div>
 </section>
 
-<section class="container" id="technology">
-<h2 class="section-title">TECHNOLOGY ZONE</h2>
-
+<section class="section" id="technology">
+<h2>💻 TECHNOLOGY</h2>
 <div class="cards">
-<div class="card">
-<h3>AI Technology</h3>
-<p>Discover Artificial Intelligence.</p>
-<a href="https://www.google.com/search?q=AI+technology">Explore</a>
-</div>
-
-<div class="card">
-<h3>Android Tips</h3>
-<p>Learn useful smartphone tricks.</p>
-<a href="https://www.google.com/search?q=Android+tips">Explore</a>
-</div>
-
-<div class="card">
-<h3>Tech News</h3>
-<p>Discover the latest technology.</p>
-<a href="https://www.google.com/search?q=latest+technology+news">Explore</a>
-</div>
+<div class="card"><h3>Latest Tech</h3><p>Explore technology updates and innovations.</p><a href="https://www.google.com/search?q=latest+technology+news">Explore Articles →</a></div>
+<div class="card"><h3>Gadgets</h3><p>Discover useful gadgets and devices.</p><a href="https://www.google.com/search?q=latest+gadgets">Explore Articles →</a></div>
+<div class="card"><h3>Apps & Software</h3><p>Useful applications and software guides.</p><a href="https://www.google.com/search?q=best+apps+and+software">Explore Articles →</a></div>
 </div>
 </section>
 
-<section class="container" id="about">
-<h2 class="section-title">ABOUT RAIHAN WORLD</h2>
-<div class="about">
-<p>Welcome to RAIHAN WORLD.</p>
-<p>A platform for Gaming, Technology and Creativity.</p>
-<p>Explore games, discover technology and enjoy the digital world.</p>
+<section class="section" id="ai">
+<h2>🤖 AI ZONE</h2>
+<div class="cards">
+<div class="card"><h3>AI Tools</h3><p>Discover useful AI tools.</p><a href="https://www.google.com/search?q=best+AI+tools">Explore Articles →</a></div>
+<div class="card"><h3>AI Tutorials</h3><p>Learn how to use artificial intelligence.</p><a href="https://www.google.com/search?q=AI+tutorials">Explore Articles →</a></div>
 </div>
 </section>
+
+<section class="section" id="pc">
+<h2>🖥️ PC & LAPTOPS</h2>
+<div class="cards">
+<div class="card"><h3>Laptop Reviews</h3><p>Explore laptop specifications and reviews.</p><a href="https://www.google.com/search?q=laptop+reviews">Explore Articles →</a></div>
+<div class="card"><h3>PC Hardware</h3><p>Learn about PC components and hardware.</p><a href="https://www.google.com/search?q=PC+hardware+guide">Explore Articles →</a></div>
+<div class="card"><h3>PC Gaming</h3><p>Discover PC games and gaming setups.</p><a href="https://www.google.com/search?q=PC+gaming+guides">Explore Articles →</a></div>
+</div>
+</section>
+
+<section class="section" id="guides">
+<h2>📚 HOW-TO GUIDES</h2>
+<div class="cards">
+<div class="card"><h3>Android Tips</h3><p>Learn useful smartphone tricks.</p><a href="https://www.google.com/search?q=Android+tips+and+tricks">Explore Articles →</a></div>
+<div class="card"><h3>Internet Guides</h3><p>Understand internet and online services.</p><a href="https://www.google.com/search?q=internet+guides">Explore Articles →</a></div>
+</div>
+</section>
+
+<section class="section" id="about">
+<h2>ABOUT RAIHAN WORLD</h2>
+<p>RAIHAN WORLD is a digital platform focused on Gaming, Smartphones, Technology, AI and helpful guides.</p>
+</section>
+</main>
+</div>
 
 <footer>
 <h3 style="color:#00e5ff">RAIHAN WORLD</h3>
 <p>Gaming | Technology | Creativity</p>
-<p>© 2026 Raihan World. All Rights Reserved.</p>
+<p>© 2026 RAIHAN WORLD</p>
 </footer>
 
 <script>
-function searchGame(){
-let game=document.getElementById("gameInput").value.trim();
-
-if(game===""){
-document.getElementById("searchResult").innerText="Please enter a game name!";
-return;
+function toggleMenu(){
+document.getElementById("sidebar").classList.toggle("show");
 }
-
-let url="https://www.google.com/search?q="+encodeURIComponent(game+" game");
-
-document.getElementById("searchResult").innerHTML=
-'Searching for '+game+'... <br><br><a style="color:#00e5ff" target="_blank" href="'+url+'">Open Search Results</a>';
+function closeMenu(){
+document.getElementById("sidebar").classList.remove("show");
+}
+function searchContent(){
+let q=document.getElementById("search").value.toLowerCase().trim();
+let sections=document.querySelectorAll(".section");
+let results=document.getElementById("results");
+let found=[];
+sections.forEach(section=>{
+if(section.innerText.toLowerCase().includes(q)&&q!==""){
+found.push('<p><a style="color:#00e5ff" href="#'+section.id+'">'+section.querySelector("h2").innerText+'</a></p>');
+}
+});
+results.innerHTML=q?found.join("")||"No matching category found.":"";
 }
 </script>
 
