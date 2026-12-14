@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RAIHAN WORLD | Gaming Zone</title>
-
 <style>
 *{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
 body{background:#070d19;color:white;font-family:Arial,sans-serif}
@@ -30,9 +29,9 @@ section{padding:55px 7%;text-align:center}
 .card{background:linear-gradient(145deg,#14233b,#0b1425);border:1px solid #1b4261;border-radius:14px;overflow:hidden;text-align:left;transition:.3s}
 .card:hover{transform:translateY(-6px);border-color:#00d9ff;box-shadow:0 0 18px #00d9ff33}
 .cover{height:190px;background:radial-gradient(circle at top,#12618b,#10182b 70%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover img{position:absolute;width:100%;height:100%;object-fit:cover;display:none}
 .cover .emoji{font-size:65px;text-shadow:0 0 20px #00d9ff}
-.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,#07101f)}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#07101f)}
 .card-content{padding:18px}
 .card h3{color:#00d9ff;margin-bottom:10px;font-size:18px}
 .card p{color:#b4c5db;line-height:1.6;font-size:13px}
@@ -43,15 +42,9 @@ section{padding:55px 7%;text-align:center}
 .about{background:#0d192c}
 footer{padding:30px;text-align:center;background:#050a12;color:#8499b3;line-height:2}
 footer span{color:#00d9ff}
-@media(max-width:600px){
-header{justify-content:center}
-nav{justify-content:center}
-.hero{padding:60px 18px}
-.cover{height:175px}
-}
+@media(max-width:600px){header{justify-content:center}nav{justify-content:center}.hero{padding:60px 18px}.cover{height:175px}}
 </style>
 </head>
-
 <body>
 
 <header>
@@ -75,11 +68,7 @@ nav{justify-content:center}
 <section id="gaming">
 <h2 class="title">🎮 GAME DISCOVERY HUB</h2>
 <p class="desc">Discover Android games and mobile alternatives to popular PC games.</p>
-
-<input class="search" id="gameSearch"
-placeholder="🔍 Search GTA, PUBG, Minecraft..."
-oninput="renderGames()">
-
+<input class="search" id="gameSearch" placeholder="🔍 Search GTA, PUBG, Minecraft..." oninput="renderGames()">
 <div class="categories">
 <button class="active" onclick="filterGames('all',this)">All Games</button>
 <button onclick="filterGames('action',this)">Action</button>
@@ -88,7 +77,6 @@ oninput="renderGames()">
 <button onclick="filterGames('story',this)">Story</button>
 <button onclick="filterGames('survival',this)">Survival</button>
 </div>
-
 <div class="cards" id="gameCards"></div>
 <p class="no-result" id="noResult">No games found. Try another name!</p>
 </section>
@@ -123,68 +111,86 @@ oninput="renderGames()">
 </footer>
 
 <script>
-const games = [
-{name:"PUBG Mobile",emoji:"🎯",cat:"action",desc:"Battle royale action and survival.",pc:"PUBG PC",search:"PUBG Mobile"},
-{name:"Free Fire MAX",emoji:"🔥",cat:"action",desc:"Fast-paced mobile battle royale.",pc:"PUBG PC",search:"Free Fire MAX"},
-{name:"Call of Duty Mobile",emoji:"🎖️",cat:"action",desc:"Multiplayer shooting and battle royale.",pc:"Call of Duty PC",search:"Call of Duty Mobile"},
-{name:"Minecraft",emoji:"🧱",cat:"adventure",desc:"Build, explore and survive in a block world.",pc:"Minecraft PC",search:"Minecraft"},
-{name:"Roblox",emoji:"🎮",cat:"adventure",desc:"Explore millions of user-created experiences.",pc:"Roblox PC",search:"Roblox"},
-{name:"Gangstar Vegas",emoji:"🚗",cat:"action",desc:"Open-world crime and driving adventure.",pc:"GTA V",search:"Gangstar Vegas"},
-{name:"Payback 2",emoji:"💥",cat:"action",desc:"Open-world action with exciting missions.",pc:"GTA V",search:"Payback 2"},
-{name:"CarX Street",emoji:"🏎️",cat:"racing",desc:"Open-world street racing experience.",pc:"Forza Horizon",search:"CarX Street"},
-{name:"Asphalt Legends",emoji:"🏁",cat:"racing",desc:"High-speed arcade racing.",pc:"Forza Horizon",search:"Asphalt Legends"},
-{name:"GRID Autosport",emoji:"🏎️",cat:"racing",desc:"Realistic racing on mobile.",pc:"Forza Motorsport",search:"GRID Autosport"},
-{name:"Genshin Impact",emoji:"⚔️",cat:"adventure",desc:"Explore a beautiful fantasy open world.",pc:"PC RPG Games",search:"Genshin Impact"},
-{name:"Wuthering Waves",emoji:"🌊",cat:"adventure",desc:"Open-world action RPG adventure.",pc:"PC Action RPG",search:"Wuthering Waves"},
-{name:"Sky: Children of the Light",emoji:"🕊️",cat:"adventure",desc:"Explore a beautiful world with friends.",pc:"Adventure PC Games",search:"Sky Children of the Light"},
-{name:"Life is Strange",emoji:"📖",cat:"story",desc:"A choice-driven narrative adventure.",pc:"Story PC Games",search:"Life is Strange"},
-{name:"The Walking Dead",emoji:"🧟",cat:"story",desc:"Story-based survival adventure.",pc:"The Walking Dead PC",search:"The Walking Dead Telltale"},
-{name:"Oxenfree",emoji:"👻",cat:"story",desc:"Mystery and supernatural storytelling.",pc:"Oxenfree PC",search:"Oxenfree"},
-{name:"Terraria",emoji:"⛏️",cat:"adventure",desc:"Explore, craft and fight in a 2D world.",pc:"Terraria PC",search:"Terraria"},
-{name:"Stardew Valley",emoji:"🌾",cat:"story",desc:"Build a farm and enjoy countryside life.",pc:"Stardew Valley PC",search:"Stardew Valley"},
-{name:"ARK Ultimate Mobile Edition",emoji:"🦖",cat:"survival",desc:"Survive among prehistoric creatures.",pc:"ARK Survival Evolved",search:"ARK Ultimate Mobile Edition"},
-{name:"Last Day on Earth",emoji:"☣️",cat:"survival",desc:"Survive in a post-apocalyptic world.",pc:"Survival PC Games",search:"Last Day on Earth"},
-{name:"Don't Starve",emoji:"🔥",cat:"survival",desc:"Survive in a strange and mysterious world.",pc:"Don't Starve PC",search:"Don't Starve"},
-{name:"World of Tanks Blitz",emoji:"🛡️",cat:"action",desc:"Team-based mobile tank battles.",pc:"World of Tanks PC",search:"World of Tanks Blitz"},
-{name:"Modern Combat 5",emoji:"🎖️",cat:"action",desc:"Mobile military shooting action.",pc:"Battlefield PC",search:"Modern Combat 5"},
-{name:"Real Racing 3",emoji:"🏆",cat:"racing",desc:"Realistic cars and racing circuits.",pc:"Forza Motorsport",search:"Real Racing 3"},
-{name:"Need for Speed No Limits",emoji:"🚘",cat:"racing",desc:"Street racing and car customization.",pc:"Need for Speed PC",search:"Need for Speed No Limits"},
-{name:"Alien Isolation",emoji:"👽",cat:"survival",desc:"A suspenseful survival adventure.",pc:"Alien Isolation PC",search:"Alien Isolation"},
-{name:"Very Little Nightmares",emoji:"🌑",cat:"adventure",desc:"A mysterious puzzle-platform adventure.",pc:"Little Nightmares PC",search:"Very Little Nightmares"},
-{name:"Hitman Sniper",emoji:"🎯",cat:"action",desc:"Strategic sniper missions.",pc:"Hitman PC",search:"Hitman Sniper"},
-{name:"Bully Anniversary Edition",emoji:"🏫",cat:"story",desc:"An open-world school adventure.",pc:"Bully PC",search:"Bully Anniversary Edition"},
-{name:"Max Payne Mobile",emoji:"🌃",cat:"action",desc:"Classic cinematic action adventure.",pc:"Max Payne PC",search:"Max Payne Mobile"}
+const games=[
+["PUBG Mobile","🎯","action","Battle royale action and survival.","PUBG PC","PUBG Mobile"],
+["Free Fire MAX","🔥","action","Fast-paced mobile battle royale.","PUBG PC","Garena Free Fire"],
+["Call of Duty Mobile","🎖️","action","Multiplayer shooting and battle royale.","Call of Duty PC","Call of Duty: Mobile"],
+["Minecraft","🧱","adventure","Build, explore and survive in a block world.","Minecraft PC","Minecraft"],
+["Roblox","🎮","adventure","Explore millions of user-created experiences.","Roblox PC","Roblox"],
+["Gangstar Vegas","🚗","action","Open-world crime and driving adventure.","GTA V","Gangstar Vegas"],
+["Payback 2","💥","action","Open-world action with exciting missions.","GTA V","Payback 2"],
+["CarX Street","🏎️","racing","Open-world street racing experience.","Forza Horizon","CarX Street"],
+["Asphalt Legends","🏁","racing","High-speed arcade racing.","Forza Horizon","Asphalt 9: Legends"],
+["GRID Autosport","🏎️","racing","Realistic racing on mobile.","Forza Motorsport","Grid Autosport"],
+["Genshin Impact","⚔️","adventure","Explore a beautiful fantasy open world.","PC RPG Games","Genshin Impact"],
+["Wuthering Waves","🌊","adventure","Open-world action RPG adventure.","PC Action RPG","Wuthering Waves"],
+["Sky: Children of the Light","🕊️","adventure","Explore a beautiful world with friends.","Adventure PC Games","Sky: Children of the Light"],
+["Life is Strange","📖","story","A choice-driven narrative adventure.","Story PC Games","Life Is Strange"],
+["The Walking Dead","🧟","story","Story-based survival adventure.","The Walking Dead PC","The Walking Dead (video game)"],
+["Oxenfree","👻","story","Mystery and supernatural storytelling.","Oxenfree PC","Oxenfree"],
+["Terraria","⛏️","adventure","Explore, craft and fight in a 2D world.","Terraria PC","Terraria"],
+["Stardew Valley","🌾","story","Build a farm and enjoy countryside life.","Stardew Valley PC","Stardew Valley"],
+["ARK Ultimate Mobile Edition","🦖","survival","Survive among prehistoric creatures.","ARK Survival Evolved","Ark: Survival Evolved"],
+["Last Day on Earth","☣️","survival","Survive in a post-apocalyptic world.","Survival PC Games","Last Day on Earth: Survival"],
+["Don't Starve","🔥","survival","Survive in a strange and mysterious world.","Don't Starve PC","Don't Starve"],
+["World of Tanks Blitz","🛡️","action","Team-based mobile tank battles.","World of Tanks PC","World of Tanks Blitz"],
+["Modern Combat 5","🎖️","action","Mobile military shooting action.","Battlefield PC","Modern Combat 5: Blackout"],
+["Real Racing 3","🏆","racing","Realistic cars and racing circuits.","Forza Motorsport","Real Racing 3"],
+["Need for Speed No Limits","🚘","racing","Street racing and car customization.","Need for Speed PC","Need for Speed: No Limits"],
+["Alien Isolation","👽","survival","A suspenseful survival adventure.","Alien Isolation PC","Alien: Isolation"],
+["Very Little Nightmares","🌑","adventure","A mysterious puzzle-platform adventure.","Little Nightmares PC","Very Little Nightmares"],
+["Hitman Sniper","🎯","action","Strategic sniper missions.","Hitman PC","Hitman: Sniper"],
+["Bully Anniversary Edition","🏫","story","An open-world school adventure.","Bully PC","Bully (video game)"],
+["Max Payne Mobile","🌃","action","Classic cinematic action adventure.","Max Payne PC","Max Payne"]
 ];
 
 let currentCategory="all";
 
 function renderGames(){
  const query=document.getElementById("gameSearch").value.toLowerCase().trim();
+ const filtered=games.filter(g=>
+ (currentCategory==="all"||g[2]===currentCategory)&&
+ g.join(" ").toLowerCase().includes(query)
+ );
 
- const filtered=games.filter(g=>{
-  const categoryMatch=currentCategory==="all"||g.cat===currentCategory;
-  const searchMatch=[g.name,g.pc,g.desc,g.cat].join(" ").toLowerCase().includes(query);
-  return categoryMatch&&searchMatch;
- });
-
- document.getElementById("gameCards").innerHTML=filtered.map(g=>`
+ document.getElementById("gameCards").innerHTML=filtered.map((g,i)=>`
  <div class="card">
   <div class="cover">
-   <div class="emoji">${g.emoji}</div>
+   <img alt="${g[0]} artwork" loading="lazy">
+   <div class="emoji">${g[1]}</div>
   </div>
   <div class="card-content">
-   <h3>${g.name}</h3>
-   <p>${g.desc}</p>
+   <h3>${g[0]}</h3>
+   <p>${g[3]}</p>
    <span class="tag">ANDROID GAME</span>
-   <span class="tag">${g.cat.toUpperCase()}</span>
-   <p style="margin-top:8px">PC inspiration: ${g.pc}</p>
+   <span class="tag">${g[2].toUpperCase()}</span>
+   <p style="margin-top:8px">PC inspiration: ${g[4]}</p>
    <div class="rating">⭐ Check current user rating on Play Store</div>
-   <a href="https://play.google.com/store/search?q=${encodeURIComponent(g.search)}&c=apps" target="_blank" rel="noopener">VIEW ON PLAY STORE →</a>
+   <a href="https://play.google.com/store/search?q=${encodeURIComponent(g[0])}&c=apps" target="_blank" rel="noopener">VIEW ON PLAY STORE →</a>
   </div>
  </div>
  `).join("");
 
  document.getElementById("noResult").style.display=filtered.length?"none":"block";
+
+ document.querySelectorAll(".cover img").forEach((img,i)=>{
+  const game=filtered[i];
+  const title=game[5];
+  const url="https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(title);
+
+  fetch(url)
+   .then(response=>{if(!response.ok)throw new Error("Image unavailable");return response.json()})
+   .then(data=>{
+    if(data.thumbnail&&data.thumbnail.source){
+     img.src=data.thumbnail.source;
+     img.onload=()=>{
+      img.style.display="block";
+      img.nextElementSibling.style.display="none";
+     };
+    }
+   })
+   .catch(()=>{});
+ });
 }
 
 function filterGames(category,button){
@@ -193,9 +199,7 @@ function filterGames(category,button){
  button.classList.add("active");
  renderGames();
 }
-
 renderGames();
 </script>
-
 </body>
 </html>
