@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Articles | RAIHAN WORLD</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#081225;color:#fff;font-family:Arial,sans-serif}
+header{background:#101d35;padding:22px;text-align:center;border-bottom:1px solid #00d9ff}
+header h1{color:#00e5ff}
+header p{color:#bdcce0;margin-top:7px}
+nav{text-align:center;padding:15px;background:#14213b}
+nav a{color:#00e5ff;text-decoration:none;margin:0 12px}
+.container{max-width:1100px;margin:auto;padding:20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+button,.filter{background:#122442;color:white;border:1px solid #00cfff;padding:10px 15px;border-radius:8px;cursor:pointer}
+button:hover,.filter.active{background:#00bddd;color:#00101d}
+input{width:100%;padding:14px;background:#101d35;border:1px solid #00bddd;border-radius:9px;color:white;margin-bottom:15px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:17px}
+.card{background:#111f39;border:1px solid #263c5e;border-radius:13px;overflow:hidden}
+.cover{height:120px;background:linear-gradient(135deg,#073b62,#14213b);display:flex;align-items:center;justify-content:center;font-size:40px}
+.content{padding:17px}
+.tag{color:#00e5ff;font-size:12px}
+.card h3{margin:10px 0}
+.card p{color:#bdcce0;line-height:1.5;font-size:14px}
+.card button{margin-top:15px;width:100%}
+#reader{display:none;background:#111f39;border:1px solid #00cfff;border-radius:12px;padding:22px;margin-top:20px;line-height:1.8}
+#reader h2{color:#00e5ff;margin:10px 0}
+#reader p{color:#d7e3f5;margin:12px 0}
+footer{text-align:center;padding:25px;color:#8fa8c8}
+</style>
+</head>
+<body>
+<header>
+<h1>RAIHAN WORLD</h1>
+<p>Gaming • Technology • Creativity</p>
+</header>
+<nav>
+<a href="index.html">Home</a>
+<a href="index.html">Gaming Hub</a>
+<a href="articles.html">Articles</a>
+</nav>
+<div class="container">
+<div class="top">
+<h2 id="heading">Explore Articles</h2>
+<button onclick="toggleLang()" id="langBtn">हिन्दी</button>
+</div>
+<input id="search" placeholder="Search articles..." oninput="render()">
+<div class="filters" id="filters"></div>
+<div class="grid" id="grid"></div>
+<div id="reader">
+<button onclick="closeArticle()">← Back to Articles</button>
+<h2 id="readTitle"></h2>
+<div class="tag" id="readCategory"></div>
+<div id="readBody"></div>
+</div>
+</div>
+<footer>© 2026 RAIHAN WORLD | Gaming • Technology • Creativity</footer>
+<script>
+let lang="en",category="All",current=null;
+const articles=[
+["Gaming","🎮","Beginner's Guide to Online Gaming","A beginner-friendly guide to understanding online games, choosing a genre and learning the basics.","ऑनलाइन गेमिंग की शुरुआत","ऑनलाइन गेम चुनने, गेमिंग की अलग-अलग शैलियों को समझने और शुरुआत करने वालों के लिए आसान गाइड।","Online gaming offers many genres, from action and adventure to racing and strategy. Start with a game that interests you. Learn its controls, explore the tutorial and play at your own pace. Remember to take breaks and keep your account secure.","ऑनलाइन गेमिंग में एक्शन, एडवेंचर, रेसिंग और स्ट्रेटेजी जैसी कई शैलियाँ हैं। अपनी पसंद का गेम चुनें। उसके कंट्रोल सीखें, ट्यूटोरियल पूरा करें और धीरे-धीरे आगे बढ़ें। बीच-बीच में ब्रेक लें और अपना अकाउंट सुरक्षित रखें।"],
+["Gaming","📱","How to Choose Android Games","Learn what to check before installing a new Android game on your phone.","Android गेम कैसे चुनें","फोन में नया गेम इंस्टॉल करने से पहले किन बातों का ध्यान रखें।","Check the game's store description, supported Android version, storage requirements and recent user reviews. Look for clear information about permissions and in-app purchases before installing.","गेम इंस्टॉल करने से पहले Play Store पर उसका विवरण, Android वर्जन, स्टोरेज और नए रिव्यू देखें। ऐप कौन-कौन सी परमिशन माँगता है और उसमें इन-ऐप खरीदारी है या नहीं, यह भी जाँचें।"],
+["Gaming","🖥️","PC Gaming: A Beginner's Guide","Understand the basic parts of a gaming PC and what they do.","PC गेमिंग की शुरुआती गाइड","गेमिंग PC के मुख्य पार्ट्स और उनके काम को आसान भाषा में समझें।","A gaming PC usually includes a processor, graphics card, memory, storage and a power supply. Each part has a different role. Check a game's minimum and recommended requirements before choosing hardware.","गेमिंग PC में प्रोसेसर, ग्राफिक्स कार्ड, RAM, स्टोरेज और पावर सप्लाई जैसे पार्ट्स होते हैं। हर पार्ट का अलग काम है। कोई गेम खेलने के लिए PC चुनने से पहले उसकी minimum और recommended requirements देखें।"],
+["Gaming","🏆","How to Improve Your Gaming Skills","Build better gaming habits through practice and learning.","गेमिंग स्किल कैसे बेहतर करें","प्रैक्टिस और सही आदतों से गेमिंग में सुधार करना सीखें।","Focus on one skill at a time. Learn the maps, understand controls and review your decisions after a match. Consistent practice and teamwork can help you improve over time.","एक समय में एक स्किल पर ध्यान दें। मैप समझें, कंट्रोल सीखें और मैच के बाद अपने फैसलों पर विचार करें। लगातार अभ्यास और टीमवर्क से धीरे-धीरे सुधार हो सकता है।"],
+["Gaming","🔐","How to Keep Your Gaming Account Safe","Simple ways to protect your game accounts.","गेमिंग अकाउंट सुरक्षित कैसे रखें","अपने गेमिंग अकाउंट को सुरक्षित रखने के आसान तरीके।","Use a unique password, enable two-step verification when available and never share login codes. Avoid suspicious links, fake rewards and unofficial account-selling offers.","अलग और मजबूत पासवर्ड रखें। जहाँ उपलब्ध हो, टू-स्टेप वेरिफिकेशन चालू करें। लॉगिन कोड किसी को न दें और नकली रिवॉर्ड लिंक से बचें।"],
+["Gaming","🌐","What Is Cloud Gaming?","Discover how cloud gaming works and what you need.","क्लाउड गेमिंग क्या है?","जानें क्लाउड गेमिंग कैसे काम करता है और इसमें क्या चाहिए।","Cloud gaming runs a game on remote servers and streams the video to your device. A stable internet connection is important. Availability, supported games and subscription costs depend on the service.","क्लाउड गेमिंग में गेम दूर के सर्वर पर चलता है और वीडियो आपके डिवाइस पर स्ट्रीम होता है। इसके लिए अच्छा इंटरनेट जरूरी है। कौन-से गेम मिलेंगे और कितना खर्च होगा, यह सर्विस पर निर्भर करता है।"],
+["Technology","🤖","What Is Artificial Intelligence?","A simple introduction to AI and everyday examples.","आर्टिफिशियल इंटेलिजेंस क्या है?","AI को आसान भाषा में समझें और रोजमर्रा के उदाहरण जानें।","Artificial intelligence is a field of computing that develops systems capable of tasks such as recognizing patterns, understanding language and generating content. AI tools can assist people, but their results should be checked.","आर्टिफिशियल इंटेलिजेंस कंप्यूटर साइंस का एक क्षेत्र है। इससे ऐसे सिस्टम बनाए जाते हैं जो पैटर्न पहचानने, भाषा समझने और कंटेंट बनाने जैसे काम कर सकते हैं। AI के जवाबों को हमेशा जाँचना चाहिए।"],
+["Technology","📱","How Smartphones Have Changed Our Lives","Explore the ways smartphones affect daily life.","स्मार्टफोन ने हमारी जिंदगी कैसे बदली","जानें स्मार्टफोन ने रोजमर्रा की जिंदगी को कैसे प्रभावित किया।","Smartphones combine communication, cameras, navigation, learning and entertainment in one device. They make many tasks easier, while also making screen-time awareness and privacy important.","स्मार्टफोन में बातचीत, कैमरा, मैप, पढ़ाई और मनोरंजन जैसी सुविधाएँ एक साथ मिलती हैं। इससे कई काम आसान होते हैं, लेकिन स्क्रीन टाइम और प्राइवेसी का ध्यान रखना भी जरूरी है।"],
+["Technology","☁️","What Is Cloud Storage?","Understand online storage and how it can help manage files.","क्लाउड स्टोरेज क्या है?","ऑनलाइन स्टोरेज और फाइल मैनेजमेंट को समझें।","Cloud storage keeps files on remote servers that you access through the internet. It can help sync files across devices. Review sharing permissions and keep a separate backup of important data.","क्लाउड स्टोरेज में फाइलें इंटरनेट के जरिए दूर के सर्वर पर रखी जाती हैं। इससे अलग-अलग डिवाइस पर फाइलें मिल सकती हैं। शेयरिंग परमिशन जाँचें और जरूरी फाइलों का अलग बैकअप रखें।"],
+["Technology","🔋","Simple Ways to Understand Battery Health","Learn what affects smartphone battery performance.","फोन की बैटरी हेल्थ कैसे समझें","जानें फोन की बैटरी पर किन चीजों का असर पड़ता है।","Battery performance changes with age, temperature, usage and charging habits. Avoid excessive heat and use a compatible charger. Check your phone manufacturer's guidance for battery care.","बैटरी का प्रदर्शन उसकी उम्र, तापमान, इस्तेमाल और चार्जिंग की आदतों से प्रभावित होता है। ज्यादा गर्मी से बचें और सही चार्जर इस्तेमाल करें। बैटरी की देखभाल के लिए फोन कंपनी की सलाह देखें।"],
+["Technology","🛡️","Why Online Privacy Matters","Learn basic steps to protect personal information online.","ऑनलाइन प्राइवेसी क्यों जरूरी है","इंटरनेट पर अपनी निजी जानकारी सुरक्षित रखने के तरीके जानें।","Think carefully before sharing personal information online. Review app permissions, use privacy settings and be cautious about unknown messages asking for sensitive details.","इंटरनेट पर निजी जानकारी साझा करने से पहले सोचें। ऐप परमिशन जाँचें, प्राइवेसी सेटिंग्स इस्तेमाल करें और अनजान मैसेज में संवेदनशील जानकारी माँगे जाने पर सावधान रहें।"],
+["Technology","🌍","How the Internet Works","A beginner-friendly overview of websites, servers and browsers.","इंटरनेट कैसे काम करता है?","वेबसाइट, सर्वर और ब्राउज़र की आसान जानकारी।","When you open a website, your browser sends a request to a server. The server responds with information that your browser displays. Internet networks help move this data between devices.","जब आप वेबसाइट खोलते हैं, आपका ब्राउज़र सर्वर को रिक्वेस्ट भेजता है। सर्वर जवाब में जानकारी देता है जिसे ब्राउज़र दिखाता है। इंटरनेट नेटवर्क इस डेटा को डिवाइस तक पहुँचाते हैं।"],
+["Tutorials","💻","How to Create Your First Website","Understand the basic steps for building a simple website.","अपनी पहली वेबसाइट कैसे बनाएँ","एक साधारण वेबसाइट बनाने के शुरुआती स्टेप्स।","Start with a simple HTML page. Add CSS to control its appearance, then test it on a phone and computer. Publish it using a hosting service and keep your code backed up.","एक साधारण HTML पेज से शुरुआत करें। डिजाइन के लिए CSS जोड़ें और फोन व कंप्यूटर पर टेस्ट करें। फिर होस्टिंग सर्विस से पब्लिश करें और कोड का बैकअप रखें।"],
+["Tutorials","🎬","Beginner's Guide to Video Editing","Learn the basic stages of editing a short video.","वीडियो एडिटिंग की शुरुआती गाइड","एक छोटा वीडियो एडिट करने के मुख्य स्टेप्स जानें।","Choose your clips, arrange them on a timeline, trim unnecessary sections and add readable titles. Use music you have permission to use, then export in a format suitable for your platform.","क्लिप चुनें, टाइमलाइन में लगाएँ और गैर-जरूरी हिस्से हटाएँ। साफ टेक्स्ट जोड़ें और ऐसा म्यूजिक इस्तेमाल करें जिसकी अनुमति हो। फिर अपने प्लेटफॉर्म के हिसाब से वीडियो एक्सपोर्ट करें।"],
+["Tutorials","📸","How to Take Better Smartphone Photos","Simple composition and lighting tips for phone photography.","फोन से अच्छी फोटो कैसे लें","स्मार्टफोन फोटोग्राफी में लाइटिंग और फ्रेमिंग के आसान टिप्स।","Clean your camera lens, look for soft natural light and keep the subject clear. Try different angles and avoid digital zoom when possible. Review the image before sharing it.","कैमरे का लेंस साफ रखें, अच्छी प्राकृतिक रोशनी चुनें और सब्जेक्ट को साफ रखें। अलग-अलग एंगल आजमाएँ और संभव हो तो डिजिटल ज़ूम से बचें।"],
+["Tutorials","📺","How to Start a YouTube Channel","Plan your channel and publish videos consistently.","YouTube चैनल कैसे शुरू करें","अपने चैनल की योजना बनाएँ और वीडियो नियमित रूप से पब्लिश करें।","Choose a topic you enjoy, create a clear channel identity and plan a few video ideas. Make useful titles and thumbnails. Check analytics to understand what viewers find helpful.","अपनी पसंद का विषय चुनें, चैनल की पहचान बनाएँ और वीडियो के आइडिया तैयार करें। अच्छे टाइटल और थंबनेल बनाएँ। एनालिटिक्स से समझें कि दर्शकों को क्या पसंद आता है।"],
+["Tutorials","🧠","How to Write a Helpful Tech Article","A simple structure for clear and useful articles.","अच्छा टेक आर्टिकल कैसे लिखें","साफ और उपयोगी टेक आर्टिकल लिखने का आसान तरीका।","Start with a clear title and explain the reader's problem. Break the article into short sections, use reliable information and add practical examples. Review spelling and facts before publishing.","साफ टाइटल से शुरुआत करें और पाठक की समस्या समझाएँ। आर्टिकल को छोटे हिस्सों में बाँटें, भरोसेमंद जानकारी और उदाहरण दें। पब्लिश करने से पहले भाषा और तथ्यों की जाँच करें।"],
+["AI","✨","How AI Can Help Content Creators","Explore practical uses of AI in planning and creating content.","AI कंटेंट क्रिएटर्स की मदद कैसे कर सकता है","कंटेंट बनाने और प्लानिंग में AI के उपयोग जानें।","AI can help brainstorm ideas, outline scripts, summarize notes and create draft captions. Review every result, add your own perspective and respect copyright and platform rules.","AI आइडिया सोचने, स्क्रिप्ट की रूपरेखा बनाने और कैप्शन का ड्राफ्ट तैयार करने में मदद कर सकता है। हर रिजल्ट जाँचें, अपनी सोच जोड़ें और कॉपीराइट नियमों का ध्यान रखें।"],
+["AI","🧩","What Is Machine Learning?","Understand how computers learn patterns from data.","मशीन लर्निंग क्या है?","जानें कंप्यूटर डेटा से पैटर्न कैसे सीखते हैं।","Machine learning is a branch of AI where systems learn patterns from examples. These patterns can be used to make predictions or group information. The quality of results depends on the data and task.","मशीन लर्निंग AI की एक शाखा है जिसमें सिस्टम उदाहरणों से पैटर्न सीखते हैं। इन पैटर्न से अनुमान लगाए जा सकते हैं या जानकारी को समूहों में बाँटा जा सकता है। नतीजे डेटा और काम पर निर्भर करते हैं।"],
+["AI","📝","How to Write Better Prompts for AI","Learn how to give AI tools clear instructions.","AI को बेहतर प्रॉम्प्ट कैसे दें","AI टूल को साफ निर्देश देने के तरीके जानें।","Describe your goal, provide relevant context and specify the format you want. If the first result is unclear, refine your instructions. Avoid sharing passwords or private information.","अपना लक्ष्य बताएँ, जरूरी संदर्भ दें और मनचाहा फॉर्मेट बताएँ। पहला जवाब सही न लगे तो निर्देश बेहतर करें। पासवर्ड या निजी जानकारी साझा न करें।"]
+];
+function text(a){return lang==="en"?a[2]:a[4]}
+function desc(a){return lang==="en"?a[3]:a[5]}
+function body(a){return lang==="en"?a[6]:a[7]}
+function toggleLang(){lang=lang==="en"?"hi":"en";document.getElementById("langBtn").innerText=lang==="en"?"हिन्दी":"English";document.getElementById("heading").innerText=lang==="en"?"Explore Articles":"आर्टिकल पढ़ें";document.getElementById("search").placeholder=lang==="en"?"Search articles...":"आर्टिकल खोजें...";render()}
+function render(){
+let cats=["All","Gaming","Technology","Tutorials","AI"];
+document.getElementById("filters").innerHTML=cats.map(c=>`<button class="filter ${category===c?'active':''}" onclick="category='${c}';render()">${lang==="hi"?({"All":"सभी","Gaming":"गेमिंग","Technology":"टेक्नोलॉजी","Tutorials":"ट्यूटोरियल","AI":"आर्टिफिशियल इंटेलिजेंस"}[c]):c}</button>`).join("");
+let q=document.getElementById("search").value.toLowerCase();
+let list=articles.map((a,i)=>({a,i})).filter(x=>(category==="All"||x.a[0]===category)&&[text(x.a),desc(x.a),x.a[0]].join(" ").toLowerCase().includes(q));
+document.getElementById("grid").innerHTML=list.map(x=>`<div class="card"><div class="cover">${x.a[1]}</div><div class="content"><span class="tag">${x.a[0]}</span><h3>${text(x.a)}</h3><p>${desc(x.a)}</p><button onclick="openArticle(${x.i})">${lang==="en"?"Read Full Article":"पूरा आर्टिकल पढ़ें"}</button></div></div>`).join("")||`<p>${lang==="en"?"No articles found.":"कोई आर्टिकल नहीं मिला।"}</p>`;
+}
+function openArticle(i){current=i;let a=articles[i];document.getElementById("reader").style.display="block";document.getElementById("readTitle").innerText=text(a);document.getElementById("readCategory").innerText=a[0];document.getElementById("readBody").innerHTML="<p>"+body(a)+"</p>";document.getElementById("reader").scrollIntoView({behavior:"smooth"})}
+function closeArticle(){document.getElementById("reader").style.display="none";current=null}
+render();
+</script>
+</body>
+</html>
