@@ -4,155 +4,426 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RAIHAN WORLD</title>
+<title>RAIHAN WORLD | Gaming Hub</title>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial;background:#080f20;color:white}
-header{background:#111d36;padding:18px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #00d9ff}
-header h1{color:#00e5ff;font-size:23px}
-.menu-btn{font-size:25px;background:none;color:#00e5ff;border:0;cursor:pointer}
-.layout{display:flex;min-height:85vh}
-.sidebar{width:230px;background:#111d36;padding:20px;flex-shrink:0}
-.sidebar h3{color:#00e5ff;margin-bottom:20px}
-.sidebar a{display:block;color:white;text-decoration:none;padding:14px 10px;border-radius:7px;margin:5px 0}
-.sidebar a:hover{background:#203b60;color:#00e5ff}
-main{flex:1;padding:25px;min-width:0}
-.hero{background:linear-gradient(120deg,#12284b,#174c70);padding:40px 20px;text-align:center;border-radius:12px;margin-bottom:30px}
-.hero h2{color:#00e5ff;font-size:30px;margin-bottom:12px}
-.hero p{color:#ddd;line-height:1.6}
-.search{width:100%;max-width:600px;padding:15px;border:0;border-radius:8px;margin:20px 0;font-size:15px}
-.section{margin:35px 0;scroll-margin-top:20px}
-.section h2{color:#00e5ff;border-bottom:1px solid #24476b;padding-bottom:12px;margin-bottom:18px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
-.card{background:#14213c;border:1px solid #263e60;padding:20px;border-radius:12px}
-.card h3{color:#00e5ff;margin-bottom:10px}
-.card p{color:#ccc;line-height:1.6;font-size:14px}
-.card a{display:inline-block;color:#00e5ff;margin-top:14px;text-decoration:none}
-footer{text-align:center;background:#111d36;padding:25px;color:#aaa}
-@media(max-width:700px){
-.layout{display:block}
-.sidebar{display:none;width:100%}
-.sidebar.show{display:block}
-main{padding:15px}
+body{
+ background:#080e1d;
+ color:#fff;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#101c35;
+ padding:20px;
+ border-bottom:1px solid #00d9ff;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+}
+.logo{color:#00e5ff;font-size:25px;font-weight:bold}
+header span{color:#aaa;font-size:12px}
+.hero{
+ padding:45px 20px;
+ text-align:center;
+ background:linear-gradient(120deg,#101b39,#123c61);
+}
+.hero h1{font-size:32px;color:#00e5ff}
+.hero p{margin-top:12px;color:#c4d5e9}
+.search{
+ width:90%;max-width:550px;
+ padding:14px;margin-top:25px;
+ border-radius:9px;border:none;
+ background:#fff;font-size:15px;
+}
+.layout{
+ display:flex;
+ max-width:1200px;
+ margin:auto;
+ padding:20px;
+ gap:20px;
+}
+.sidebar{
+ width:210px;flex-shrink:0;
+ background:#101a30;
+ padding:18px;
+ border-radius:12px;
+ height:max-content;
+ position:sticky;top:15px;
+}
+.sidebar h3{color:#00e5ff;margin-bottom:15px}
+.sidebar button{
+ width:100%;padding:13px;
+ margin-bottom:8px;
+ background:#192945;color:white;
+ border:none;border-radius:7px;
+ text-align:left;cursor:pointer;
+}
+.sidebar button:hover,.sidebar button.active{
+ background:#007fa9;
+}
+.content{flex:1;min-width:0}
+.section-title{
+ color:#00e5ff;
+ margin:8px 0 18px;
+}
+.games{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:18px;
+}
+.game{
+ background:#111e35;
+ border:1px solid #253b5c;
+ border-radius:12px;
+ overflow:hidden;
+ transition:.2s;
+}
+.game:hover{
+ transform:translateY(-4px);
+ border-color:#00e5ff;
+}
+.game img{
+ width:100%;height:145px;
+ object-fit:cover;
+ background:#192945;
+}
+.game-info{padding:15px}
+.game h3{color:#fff;margin-bottom:9px}
+.tag{
+ display:inline-block;
+ padding:5px 9px;
+ background:#173b54;
+ color:#00e5ff;
+ border-radius:5px;
+ font-size:11px;
+ margin:3px 3px 8px 0;
+}
+.rating{color:#ffc94d;font-weight:bold;margin:8px 0}
+.game p{color:#bdcce0;font-size:13px;line-height:1.5}
+.view{
+ width:100%;padding:11px;
+ margin-top:13px;
+ background:#007da8;color:white;
+ border:none;border-radius:7px;
+ font-weight:bold;cursor:pointer;
+}
+.view:hover{background:#00a8d8}
+#details{
+ display:none;
+ background:#111e35;
+ border:1px solid #00bfe9;
+ border-radius:12px;
+ padding:22px;
+ margin-bottom:25px;
+}
+#details img{
+ width:100%;max-height:240px;
+ object-fit:cover;border-radius:9px;
+}
+#details h2{color:#00e5ff;margin:15px 0}
+#details p{color:#d0dced;line-height:1.7;margin:10px 0}
+#details h3{color:#00e5ff;margin-top:18px}
+#details ul{padding-left:22px;line-height:1.9;color:#d0dced}
+.link{
+ display:inline-block;
+ background:#008db7;
+ color:white;text-decoration:none;
+ padding:12px 18px;
+ border-radius:7px;margin-top:18px;
+}
+.back{
+ background:#283d5c;color:white;
+ padding:10px 15px;border:none;
+ border-radius:6px;cursor:pointer;
+}
+.empty{color:#aaa;padding:30px;text-align:center}
+footer{
+ text-align:center;padding:25px;
+ color:#8495ac;border-top:1px solid #263750;
+ margin-top:40px;
+}
+@media(max-width:650px){
+ .layout{flex-direction:column;padding:12px}
+ .sidebar{width:100%;position:static}
+ .sidebar button{width:auto;display:inline-block;margin:3px}
+ .hero h1{font-size:26px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>RAIHAN WORLD</h1>
-<button class="menu-btn" onclick="toggleMenu()">☰</button>
+ <div>
+  <div class="logo">RAIHAN WORLD</div>
+  <span>GAMING • TECHNOLOGY • CREATIVITY</span>
+ </div>
+ <span>GAMING HUB 2.0</span>
 </header>
 
+<section class="hero">
+ <h1>EXPLORE THE GAMING WORLD</h1>
+ <p>Discover Games, Ratings, Reviews & More.</p>
+ <input class="search" id="search"
+ placeholder="Search any game..." oninput="render()">
+</section>
+
 <div class="layout">
-<aside class="sidebar" id="sidebar">
-<h3>EXPLORE</h3>
-<a href="#home" onclick="closeMenu()">🏠 Home</a>
-<a href="#smartphones" onclick="closeMenu()">📱 Smartphones</a>
-<a href="#gaming" onclick="closeMenu()">🎮 Gaming</a>
-<a href="#technology" onclick="closeMenu()">💻 Technology</a>
-<a href="#ai" onclick="closeMenu()">🤖 AI Zone</a>
-<a href="#pc" onclick="closeMenu()">🖥️ PC & Laptops</a>
-<a href="#guides" onclick="closeMenu()">📚 How-To Guides</a>
-<a href="#about" onclick="closeMenu()">ℹ️ About Us</a>
+
+<aside class="sidebar">
+ <h3>GAME MENU</h3>
+ <button class="active" onclick="filter('All',this)">🌐 All Games</button>
+ <button onclick="filter('Android',this)">📱 Android Games</button>
+ <button onclick="filter('PC',this)">💻 PC Games</button>
+ <button onclick="filter('Action',this)">⚔️ Action</button>
+ <button onclick="filter('Adventure',this)">🗺️ Adventure</button>
+ <button onclick="filter('Battle Royale',this)">🎯 Battle Royale</button>
 </aside>
 
-<main>
-<section class="hero" id="home">
-<h2>WELCOME TO RAIHAN WORLD</h2>
-<p>Your destination for Gaming, Smartphones, Technology and AI.</p>
-<p>Discover. Learn. Explore.</p>
-</section>
+<main class="content">
 
-<input class="search" id="search" oninput="searchContent()" placeholder="Search articles and categories...">
-
-<div id="results"></div>
-
-<section class="section" id="smartphones">
-<h2>📱 SMARTPHONES</h2>
-<div class="cards">
-<div class="card"><h3>Mobile Reviews</h3><p>Detailed smartphone reviews and features.</p><a href="https://www.google.com/search?q=smartphone+reviews">Explore Articles →</a></div>
-<div class="card"><h3>Phone Comparisons</h3><p>Compare smartphones and their specifications.</p><a href="https://www.google.com/search?q=smartphone+comparison">Explore Articles →</a></div>
-<div class="card"><h3>Buying Guides</h3><p>Find phones according to your budget.</p><a href="https://www.google.com/search?q=best+smartphones+buying+guide">Explore Articles →</a></div>
+<div id="details">
+ <button class="back" onclick="closeDetails()">← Back to Games</button>
+ <div id="detailContent"></div>
 </div>
-</section>
 
-<section class="section" id="gaming">
-<h2>🎮 GAMING</h2>
-<div class="cards">
-<div class="card"><h3>Mobile Games</h3><p>Discover popular Android games.</p><a href="https://www.google.com/search?q=best+android+games">Explore Articles →</a></div>
-<div class="card"><h3>Game Reviews</h3><p>Read gaming reviews and experiences.</p><a href="https://www.google.com/search?q=game+reviews">Explore Articles →</a></div>
-<div class="card"><h3>Gaming Guides</h3><p>Tips and guides for gamers.</p><a href="https://www.google.com/search?q=gaming+guides">Explore Articles →</a></div>
-</div>
-</section>
+<h2 class="section-title" id="heading">ALL GAMES</h2>
+<div class="games" id="games"></div>
 
-<section class="section" id="technology">
-<h2>💻 TECHNOLOGY</h2>
-<div class="cards">
-<div class="card"><h3>Latest Tech</h3><p>Explore technology updates and innovations.</p><a href="https://www.google.com/search?q=latest+technology+news">Explore Articles →</a></div>
-<div class="card"><h3>Gadgets</h3><p>Discover useful gadgets and devices.</p><a href="https://www.google.com/search?q=latest+gadgets">Explore Articles →</a></div>
-<div class="card"><h3>Apps & Software</h3><p>Useful applications and software guides.</p><a href="https://www.google.com/search?q=best+apps+and+software">Explore Articles →</a></div>
-</div>
-</section>
-
-<section class="section" id="ai">
-<h2>🤖 AI ZONE</h2>
-<div class="cards">
-<div class="card"><h3>AI Tools</h3><p>Discover useful AI tools.</p><a href="https://www.google.com/search?q=best+AI+tools">Explore Articles →</a></div>
-<div class="card"><h3>AI Tutorials</h3><p>Learn how to use artificial intelligence.</p><a href="https://www.google.com/search?q=AI+tutorials">Explore Articles →</a></div>
-</div>
-</section>
-
-<section class="section" id="pc">
-<h2>🖥️ PC & LAPTOPS</h2>
-<div class="cards">
-<div class="card"><h3>Laptop Reviews</h3><p>Explore laptop specifications and reviews.</p><a href="https://www.google.com/search?q=laptop+reviews">Explore Articles →</a></div>
-<div class="card"><h3>PC Hardware</h3><p>Learn about PC components and hardware.</p><a href="https://www.google.com/search?q=PC+hardware+guide">Explore Articles →</a></div>
-<div class="card"><h3>PC Gaming</h3><p>Discover PC games and gaming setups.</p><a href="https://www.google.com/search?q=PC+gaming+guides">Explore Articles →</a></div>
-</div>
-</section>
-
-<section class="section" id="guides">
-<h2>📚 HOW-TO GUIDES</h2>
-<div class="cards">
-<div class="card"><h3>Android Tips</h3><p>Learn useful smartphone tricks.</p><a href="https://www.google.com/search?q=Android+tips+and+tricks">Explore Articles →</a></div>
-<div class="card"><h3>Internet Guides</h3><p>Understand internet and online services.</p><a href="https://www.google.com/search?q=internet+guides">Explore Articles →</a></div>
-</div>
-</section>
-
-<section class="section" id="about">
-<h2>ABOUT RAIHAN WORLD</h2>
-<p>RAIHAN WORLD is a digital platform focused on Gaming, Smartphones, Technology, AI and helpful guides.</p>
-</section>
 </main>
 </div>
 
 <footer>
-<h3 style="color:#00e5ff">RAIHAN WORLD</h3>
-<p>Gaming | Technology | Creativity</p>
-<p>© 2026 RAIHAN WORLD</p>
+ <h3 style="color:#00e5ff">RAIHAN WORLD</h3>
+ <p style="margin-top:10px">Your Gaming Discovery Platform</p>
+ <p style="margin-top:8px">© 2026 RAIHAN WORLD</p>
 </footer>
 
 <script>
-function toggleMenu(){
-document.getElementById("sidebar").classList.toggle("show");
-}
-function closeMenu(){
-document.getElementById("sidebar").classList.remove("show");
-}
-function searchContent(){
-let q=document.getElementById("search").value.toLowerCase().trim();
-let sections=document.querySelectorAll(".section");
-let results=document.getElementById("results");
-let found=[];
-sections.forEach(section=>{
-if(section.innerText.toLowerCase().includes(q)&&q!==""){
-found.push('<p><a style="color:#00e5ff" href="#'+section.id+'">'+section.querySelector("h2").innerText+'</a></p>');
-}
-});
-results.innerHTML=q?found.join("")||"No matching category found.":"";
-}
-</script>
 
+const database = [
+
+{
+name:"Free Fire MAX",
+platform:"Android",
+type:"Battle Royale",
+score:"4.5",
+image:"https://cdn.cloudflare.steamstatic.com/steam/apps/578080/header.jpg",
+review:"A fast-paced battle royale experience with quick matches, different characters and exciting multiplayer gameplay.",
+graphics:"Good",
+gameplay:"Battle Royale",
+price:"Free",
+pros:["Quick matches","Many characters","Online multiplayer"],
+cons:["Contains in-app purchases","Requires internet"],
+url:"https://play.google.com/store/apps/details?id=com.dts.freefireth"
+},
+
+{
+name:"Genshin Impact",
+platform:"Android",
+type:"Adventure",
+score:"4.7",
+image:"https://cdn.cloudflare.steamstatic.com/steam/apps/1422450/header.jpg",
+review:"An open-world adventure with beautiful environments, exploration, story missions and elemental combat.",
+graphics:"Excellent",
+gameplay:"Open World RPG",
+price:"Free to play",
+pros:["Beautiful world","Interesting story","Exploration"],
+cons:["Large storage requirement","In-app purchases"],
+url:"https://genshin.hoyoverse.com/"
+},
+
+{
+name:"Roblox",
+platform:"Android",
+type:"Adventure",
+score:"4.3",
+image:"https://tr.rbxcdn.com/180DAY-cc0b6b0e1b6f7b8e8c4c5e5f6c7b8a9a/768/432/Image/Webp/noFilter",
+review:"A huge platform where players can discover and enjoy many different experiences created by other users.",
+graphics:"Varies by game",
+gameplay:"Multiple Genres",
+price:"Free",
+pros:["Many experiences","Play with friends","Creative games"],
+cons:["Quality varies","Some content has purchases"],
+url:"https://www.roblox.com/"
+},
+
+{
+name:"Minecraft",
+platform:"Android",
+type:"Adventure",
+score:"4.8",
+image:"https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/key-art/MCV_Thumbnail.jpg",
+review:"A creative sandbox adventure where players can build, explore, craft and survive in a block-based world.",
+graphics:"Pixel Style",
+gameplay:"Sandbox Survival",
+price:"Paid",
+pros:["Creative freedom","Survival mode","Multiplayer"],
+cons:["Paid game","Learning crafting takes time"],
+url:"https://play.google.com/store/apps/details?id=com.mojang.minecraftpe"
+},
+
+{
+name:"Asphalt Legends",
+platform:"Android",
+type:"Action",
+score:"4.4",
+image:"https://cdn.cloudflare.steamstatic.com/steam/apps/1815780/header.jpg",
+review:"An arcade racing game with exciting tracks, famous cars and fast-paced racing action.",
+graphics:"Excellent",
+gameplay:"Arcade Racing",
+price:"Free to play",
+pros:["Great visuals","Many cars","Fast racing"],
+cons:["In-app purchases","Online features"],
+url:"https://asphaltlegends.com/"
+},
+
+{
+name:"VALORANT",
+platform:"PC",
+type:"Action",
+score:"4.7",
+image:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900",
+review:"A competitive tactical shooter combining precise shooting, teamwork and unique agent abilities.",
+graphics:"Good",
+gameplay:"Tactical Shooter",
+price:"Free",
+pros:["Competitive gameplay","Unique abilities","Team strategy"],
+cons:["Steep learning curve","Requires a capable PC"],
+url:"https://playvalorant.com/"
+},
+
+{
+name:"PUBG: BATTLEGROUNDS",
+platform:"PC",
+type:"Battle Royale",
+score:"4.6",
+image:"https://cdn.cloudflare.steamstatic.com/steam/apps/578080/header.jpg",
+review:"A tactical battle royale game focused on survival, smart decisions, teamwork and realistic combat.",
+graphics:"Realistic",
+gameplay:"Battle Royale",
+price:"Free to play",
+pros:["Large maps","Strategic gameplay","Multiplayer"],
+cons:["Can be demanding on PC","Learning curve"],
+url:"https://store.steampowered.com/app/578080/PUBG_BATTLEGROUNDS/"
+},
+
+{
+name:"Fortnite",
+platform:"PC",
+type:"Action",
+score:"4.5",
+image:"https://cdn.cloudflare.steamstatic.com/steam/apps/990080/header.jpg",
+review:"A popular action and battle royale experience featuring building, creative modes and frequent new content.",
+graphics:"Stylized",
+gameplay:"Battle Royale",
+price:"Free",
+pros:["Different game modes","Regular updates","Creative experiences"],
+cons:["Can be demanding","Large updates"],
+url:"https://www.fortnite.com/"
+}
+
+];
+
+let current="All";
+
+function filter(type,btn){
+ current=type;
+ document.querySelectorAll(".sidebar button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ document.getElementById("details").style.display="none";
+ document.getElementById("heading").style.display="block";
+ document.getElementById("games").style.display="grid";
+ render();
+}
+
+function render(){
+ const query=document.getElementById("search").value.toLowerCase();
+ const list=database.filter(g=>{
+ const matchesType=current==="All" || g.platform===current || g.type===current;
+ const matchesSearch=g.name.toLowerCase().includes(query);
+ return matchesType && matchesSearch;
+ });
+
+ document.getElementById("heading").textContent=
+ current==="All"?"ALL GAMES":current.toUpperCase()+" GAMES";
+
+ const container=document.getElementById("games");
+
+ if(list.length===0){
+ container.innerHTML='<div class="empty">No games found. Try another search.</div>';
+ return;
+ }
+
+ container.innerHTML=list.map(g=>`
+ <div class="game">
+  <img src="${g.image}" alt="${g.name}" loading="lazy"
+  onerror="this.style.display='none'">
+  <div class="game-info">
+   <h3>${g.name}</h3>
+   <span class="tag">${g.platform}</span>
+   <span class="tag">${g.type}</span>
+   <div class="rating">⭐ ${g.score}/5</div>
+   <p>${g.review}</p>
+   <button class="view" onclick="showDetails('${g.name}')">
+   VIEW FULL REVIEW →
+   </button>
+  </div>
+ </div>`).join("");
+}
+
+function showDetails(name){
+ const g=database.find(x=>x.name===name);
+ if(!g)return;
+
+ document.getElementById("games").style.display="none";
+ document.getElementById("heading").style.display="none";
+ document.getElementById("details").style.display="block";
+
+ document.getElementById("detailContent").innerHTML=`
+ <img src="${g.image}" alt="${g.name}">
+ <h2>${g.name}</h2>
+ <span class="tag">${g.platform}</span>
+ <span class="tag">${g.type}</span>
+ <div class="rating">⭐ ${g.score}/5 — Raihan World Score</div>
+
+ <h3>About This Game</h3>
+ <p>${g.review}</p>
+
+ <h3>Game Information</h3>
+ <ul>
+ <li>Platform: ${g.platform}</li>
+ <li>Genre: ${g.type}</li>
+ <li>Graphics: ${g.graphics}</li>
+ <li>Gameplay: ${g.gameplay}</li>
+ <li>Price: ${g.price}</li>
+ </ul>
+
+ <h3>👍 Pros</h3>
+ <ul>${g.pros.map(x=>`<li>${x}</li>`).join("")}</ul>
+
+ <h3>👎 Cons</h3>
+ <ul>${g.cons.map(x=>`<li>${x}</li>`).join("")}</ul>
+
+ <a class="link" href="${g.url}" target="_blank" rel="noopener">
+ OFFICIAL GAME LINK ↗
+ </a>
+ `;
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function closeDetails(){
+ document.getElementById("details").style.display="none";
+ document.getElementById("games").style.display="grid";
+ document.getElementById("heading").style.display="block";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+render();
+
+</script>
 </body>
 </html>
