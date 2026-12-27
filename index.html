@@ -2,213 +2,376 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="google-site-verification" content="K253UfWHnqqs3huxR1KnJ5Uz2y4dgHrDPYdt-JYPhz0" />
- <meta charset="UTF-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RAIHAN WORLD | Gaming Library</title>
+<meta name="google-site-verification" content="K253UfWHnqqs3huxR1KnJ5Uz2y4dgHrDPYdt-JYPhz0">
+<title>RW UNIVERSE — NO LIMIT</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#080f20;color:white;font-family:Arial,sans-serif}
-header{padding:20px;background:#111e38;border-bottom:2px solid #00d9ff}
-.logo{font-size:25px;font-weight:bold;color:#00e5ff}
-header p{font-size:12px;color:#aaa;margin-top:6px}
-.hero{text-align:center;padding:40px 15px;background:linear-gradient(120deg,#101c3b,#124568)}
-.hero h1{color:#00e5ff;font-size:30px}
-.hero p{margin:12px;color:#ccd8e9}
-input{width:90%;max-width:550px;padding:14px;border-radius:9px;border:0;margin-top:15px;font-size:15px}
-.layout{display:flex;gap:18px;max-width:1200px;margin:auto;padding:18px}
-aside{width:190px;flex-shrink:0;background:#111d34;padding:15px;border-radius:12px;height:max-content}
-aside h3{color:#00e5ff;margin-bottom:12px}
-aside button{display:block;width:100%;padding:12px;margin:6px 0;border:0;border-radius:7px;background:#203450;color:white;text-align:left;cursor:pointer}
-aside button.active,aside button:hover{background:#007eaa}
-main{flex:1;min-width:0}
-.stats{display:flex;gap:10px;margin-bottom:20px}
-.stat{flex:1;background:#132644;padding:15px;border-radius:10px;text-align:center}
-.stat strong{display:block;color:#00e5ff;font-size:25px}
-.stat small{color:#aaa}
-h2{color:#00e5ff;margin-bottom:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
-.card{background:#111f37;border:1px solid #293e5d;border-radius:12px;padding:15px}
-.card h3{margin-bottom:10px}
-.tag{display:inline-block;background:#183b56;color:#00e5ff;padding:5px 8px;border-radius:5px;font-size:11px;margin:3px}
-.rating{color:#ffc94d;margin:10px 0;font-weight:bold}
-.card p{font-size:13px;line-height:1.5;color:#c5d2e4}
-button.action,.link{display:inline-block;background:#007fa9;color:white;border:0;border-radius:7px;padding:11px 13px;margin-top:12px;text-decoration:none;cursor:pointer}
-button.action{width:100%}
-#details{display:none;background:#111f37;padding:20px;border-radius:12px;border:1px solid #00d9ff;margin-bottom:20px}
-#details h2{margin-top:18px}
-#details p,#details li{color:#d0dcec;line-height:1.8}
-#details h3{color:#00e5ff;margin:16px 0 8px}
-#details ul{padding-left:22px}
-.back{background:#31445e;color:white;padding:10px;border:0;border-radius:6px}
-footer{text-align:center;padding:25px;color:#8495ac;margin-top:30px}
-@media(max-width:650px){.layout{display:block;padding:12px}aside{width:100%;margin-bottom:18px}aside button{display:inline-block;width:auto}.hero h1{font-size:24px}}
+body{background:#02040c;color:#fff;font-family:Arial,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;z-index:0}
+button{cursor:pointer;color:white}
+#intro{
+ position:fixed;inset:0;z-index:5;display:flex;align-items:center;
+ justify-content:center;text-align:center;
+ background:radial-gradient(ellipse at center,#10264b55,transparent 65%);
+}
+.intro-inner{padding:20px}
+.logo{font-size:clamp(38px,9vw,78px);font-weight:900;letter-spacing:5px;
+ text-shadow:0 0 30px #27baff,0 0 70px #1269b9}
+.tagline{letter-spacing:12px;color:#75d9ff;margin-top:12px}
+.intro-inner p{color:#b9c8dd;margin:32px 0}
+.primary{
+ padding:16px 35px;border:1px solid #66d6ff;border-radius:4px;
+ background:linear-gradient(110deg,#07335b,#087eaa);
+ letter-spacing:3px;box-shadow:0 0 28px #159bd977;
+}
+#topbar{display:none;position:fixed;z-index:2;top:18px;left:20px}
+#topbar strong{letter-spacing:3px}
+#topbar small{display:block;color:#70d8ff;margin-top:5px;letter-spacing:3px}
+#hint{display:none;position:fixed;z-index:2;bottom:18px;left:0;right:0;
+ text-align:center;font-size:11px;color:#c2d4e9;letter-spacing:1px}
+#world-screen{
+ display:none;position:fixed;inset:0;z-index:8;overflow:auto;
+ background:linear-gradient(120deg,#030917f5,#07182cf2);
+ padding:22px;
+}
+.world-wrap{max-width:900px;margin:45px auto}
+.back{
+ background:#162c48;border:1px solid #477ca5;padding:11px 17px;
+ border-radius:5px;margin-bottom:30px
+}
+.world-title{font-size:clamp(28px,6vw,48px);margin-bottom:12px}
+.world-description{color:#bdcde0;line-height:1.7;max-width:650px}
+.world-menu{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:30px}
+.world-option{
+ background:linear-gradient(120deg,#102641,#0a1427);
+ border:1px solid #315577;border-radius:8px;padding:19px;text-align:left;
+ min-height:70px;font-size:14px;
+}
+.world-option:hover{border-color:#62d6ff;background:#12375a}
+#content{
+ display:none;margin-top:22px;padding:22px;border:1px solid #315577;
+ background:#09172b;border-radius:9px;line-height:1.8;color:#d5e2f1;
+}
+#content h3{color:#70d9ff;margin-bottom:10px}
+#content ul{padding-left:20px;margin-top:10px}
+#universe-label{
+ display:none;position:fixed;z-index:2;bottom:48px;left:0;right:0;
+ text-align:center;color:#d7eaff;font-size:12px;letter-spacing:3px;
+ pointer-events:none
+}
+@media(max-width:600px){
+ .tagline{letter-spacing:7px}
+ .world-menu{grid-template-columns:1fr}
+ .world-wrap{margin:35px auto}
+ #world-screen{padding:16px}
+}
 </style>
 </head>
 <body>
 
-<header>
- <div class="logo">RAIHAN WORLD</div>
- <p>GAMING • TECHNOLOGY • CREATIVITY</p>
-</header>
-
-<section class="hero">
- <h1>500 GAMES LIBRARY</h1>
- <p>Discover Games. Read Reviews. Explore Your Next Adventure.</p>
- <input id="search" placeholder="Search games..." oninput="render()">
-</section>
-
-<div class="layout">
-<aside>
- <h3>GAME MENU</h3>
- <button class="active" onclick="filter('All',this)">🌐 All Games</button>
- <button onclick="filter('Android',this)">📱 Android</button>
- <button onclick="filter('PC',this)">💻 PC Games</button>
- <button onclick="filter('Action',this)">⚔️ Action</button>
- <button onclick="filter('Adventure',this)">🗺️ Adventure</button>
- <button onclick="filter('Racing',this)">🏎️ Racing</button>
- <button onclick="filter('Battle Royale',this)">🎯 Battle Royale</button>
-</aside>
-
-<main>
-<div class="stats">
- <div class="stat"><strong>250</strong><small>Android Target</small></div>
- <div class="stat"><strong>250</strong><small>PC Target</small></div>
+<div id="intro">
+ <div class="intro-inner">
+  <div class="logo">RW UNIVERSE</div>
+  <div class="tagline">NO LIMIT</div>
+  <p>A UNIVERSE BEYOND LIMITS</p>
+  <button class="primary" id="enter">ENTER UNIVERSE →</button>
+ </div>
 </div>
 
-<div id="details">
- <button class="back" onclick="closeDetails()">← Back</button>
- <div id="detailContent"></div>
+<div id="topbar">
+ <strong>RW UNIVERSE</strong>
+ <small>NO LIMIT</small>
 </div>
 
-<h2 id="heading">EXPLORE GAMES</h2>
-<div class="grid" id="games"></div>
-</main>
+<div id="universe-label">EXPLORE THE SIX WORLDS</div>
+<div id="hint">DRAG TO ROTATE · SCROLL TO ZOOM · TAP A PLANET TO ENTER</div>
+
+<div id="world-screen">
+ <div class="world-wrap">
+  <button class="back" id="back">← BACK TO UNIVERSE</button>
+  <div class="world-title" id="world-title"></div>
+  <p class="world-description" id="world-description"></p>
+  <div class="world-menu" id="world-menu"></div>
+  <div id="content"></div>
+ </div>
 </div>
 
-<footer>
- <h3 style="color:#00e5ff">RAIHAN WORLD</h3>
- <p>Your Gaming Discovery Platform</p>
- <p>© 2026 RAIHAN WORLD</p>
-</footer>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
 
-,
-["Dead Cells","Android","Action","A challenging action platformer with fast combat and exploration.","https://play.google.com/store/apps/details?id=com.playdigious.deadcells"],
-["Vampire Survivors","Android","Action","Survive waves of enemies in this popular survival game.","https://play.google.com/store/apps/details?id=com.poncle.vampiresurvivors"],
-["Guardian Tales","Android","Adventure","An adventure RPG with puzzles, stories and pixel art.","https://www.guardiantales.com/"],
-["Soul Knight","Android","Action","Explore dungeons and battle enemies in a roguelike adventure.","https://play.google.com/store/apps/details?id=org.slempo.game.kbinstaller"],
-["Shadow Fight 4","Android","Action","A fighting game with heroes and competitive battles.","https://shadowfight.com/"],
-["Sky Force Reloaded","Android","Action","An arcade shooter with aircraft and challenging missions.","https://play.google.com/store/apps/details?id=pl.idreams.SkyForceReloaded"],
-["The Room","Android","Adventure","Solve mysterious mechanical puzzles in an atmospheric game.","https://play.google.com/store/apps/details?id=com.FireproofStudios.TheRoom"],
-["Limbo","Android","Adventure","A dark atmospheric puzzle platformer.","https://play.google.com/store/apps/details?id=com.playdead.limbo.full"],
-["Asphalt Nitro","Android","Racing","A lightweight arcade racing experience.","https://play.google.com/store/apps/details?id=com.gameloft.android.ANMP.GloftANHM"],
-["Plants vs Zombies 2","Android","Action","Defend your garden against waves of zombies.","https://www.ea.com/games/plants-vs-zombies/plants-vs-zombies-2"],
-["Hades","PC","Action","A fast-paced roguelike adventure inspired by Greek mythology.","https://store.steampowered.com/app/1145360/"],
-["Hollow Knight","PC","Adventure","Explore a mysterious underground kingdom in this action adventure.","https://store.steampowered.com/app/367520/"],
-["Sekiro","PC","Action","A challenging action adventure with precise combat.","https://store.steampowered.com/app/814380/"],
-["God of War","PC","Adventure","A cinematic action adventure based on Norse mythology.","https://store.steampowered.com/app/1593500/"],
-["The Forest","PC","Adventure","A survival horror adventure in a mysterious forest.","https://store.steampowered.com/app/242760/"],
-["Dying Light","PC","Action","An open-world zombie survival action game.","https://store.steampowered.com/app/239140/"],
-["BeamNG.drive","PC","Racing","A vehicle simulation game with detailed driving physics.","https://store.steampowered.com/app/284160/"],
-["Need for Speed Heat","PC","Racing","An arcade street racing game with day and night events.","https://store.steampowered.com/app/1222680/"],
-["Fall Guys","PC","Action","A colourful multiplayer obstacle course game.","https://www.fallguys.com/"],
-["Don't Starve","PC","Adventure","A survival adventure in a strange hand-drawn world.","https://store.steampowered.com/app/219740/"]
- 
-<script>
-const games=[
-["Free Fire MAX","Android","Battle Royale","Fast-paced battle royale with characters and multiplayer action.","https://play.google.com/store/apps/details?id=com.dts.freefireth"],
-["BGMI","Android","Battle Royale","A mobile battle royale experience focused on survival and teamwork.","https://www.battlegroundsmobileindia.com/"],
-["Call of Duty Mobile","Android","Action","Multiplayer shooter with several competitive modes.","https://play.google.com/store/apps/details?id=com.activision.callofduty.shooter"],
-["Minecraft","Android","Adventure","Build, explore, craft and survive in a creative sandbox world.","https://www.minecraft.net/"],
-["Genshin Impact","Android","Adventure","Explore a huge fantasy world with story missions and elemental combat.","https://genshin.hoyoverse.com/"],
-["Roblox","Android","Adventure","Discover thousands of user-created gaming experiences.","https://www.roblox.com/"],
-["Asphalt Legends","Android","Racing","Fast arcade racing with exciting cars and tracks.","https://asphaltlegends.com/"],
-["Real Racing 3","Android","Racing","A mobile racing game with licensed cars and circuits.","https://www.ea.com/games/real-racing/real-racing-3"],
-["Clash of Clans","Android","Action","Build a village, train troops and compete with other players.","https://supercell.com/en/games/clashofclans/"],
-["Stardew Valley","Android","Adventure","A relaxing farming and life simulation adventure.","https://www.stardewvalley.net/"],
-["Terraria","Android","Adventure","Explore, craft and fight in a 2D sandbox adventure.","https://terraria.org/"],
-["Pokemon GO","Android","Adventure","Explore your surroundings and discover Pokémon.","https://pokemongolive.com/"],
-["Among Us","Android","Action","A social deduction game where players work together and find impostors.","https://www.innersloth.com/games/among-us/"],
-["Subway Surfers","Android","Action","An endless runner with colourful environments.","https://sybogames.com/"],
-["Hill Climb Racing","Android","Racing","Physics-based driving across challenging terrain.","https://www.fingersoft.com/"],
-["Asphalt 8","Android","Racing","Arcade racing with cars, stunts and tracks.","https://www.gameloft.com/"],
-["Mobile Legends","Android","Action","A multiplayer online battle arena game.","https://www.mobilelegends.com/"],
-["Brawl Stars","Android","Action","Fast multiplayer battles with different characters.","https://supercell.com/en/games/brawlstars/"],
-["eFootball","Android","Action","Football simulation with online matches.","https://www.konami.com/efootball/"],
-["Sky: Children of the Light","Android","Adventure","A peaceful social adventure through beautiful worlds.","https://www.thatskygame.com/"],
-["Valorant","PC","Action","A tactical shooter with agents and team-based strategy.","https://playvalorant.com/"],
-["Counter-Strike 2","PC","Action","A competitive tactical first-person shooter.","https://store.steampowered.com/app/730/"],
-["PUBG Battlegrounds","PC","Battle Royale","A tactical battle royale built around survival and teamwork.","https://store.steampowered.com/app/578080/"],
-["Fortnite","PC","Battle Royale","A battle royale experience with creative modes and building.","https://www.fortnite.com/"],
-["GTA V","PC","Action","An open-world action game set in Los Santos.","https://store.steampowered.com/app/271590/"],
-["Red Dead Redemption 2","PC","Adventure","An open-world western adventure with a detailed story.","https://store.steampowered.com/app/1174180/"],
-["Minecraft Java","PC","Adventure","A sandbox game with creative and survival gameplay.","https://www.minecraft.net/"],
-["The Witcher 3","PC","Adventure","A fantasy role-playing adventure with a rich story.","https://store.steampowered.com/app/292030/"],
-["Elden Ring","PC","Action","A challenging fantasy action role-playing game.","https://store.steampowered.com/app/1245620/"],
-["Forza Horizon 5","PC","Racing","An open-world racing game set in Mexico.","https://store.steampowered.com/app/1551360/"],
-["Euro Truck Simulator 2","PC","Racing","Drive trucks and explore European roads.","https://store.steampowered.com/app/227300/"],
-["Cyberpunk 2077","PC","Action","A futuristic open-world role-playing adventure.","https://store.steampowered.com/app/1091500/"],
-["Dota 2","PC","Action","A competitive multiplayer strategy battle arena.","https://www.dota2.com/"],
-["Apex Legends","PC","Battle Royale","A squad-based hero battle royale shooter.","https://www.ea.com/games/apex-legends"],
-["Rocket League","PC","Racing","Football meets rocket-powered cars.","https://www.rocketleague.com/"],
-["The Sims 4","PC","Adventure","A life simulation game where you create characters and stories.","https://www.ea.com/games/the-sims/the-sims-4"],
-["Hogwarts Legacy","PC","Adventure","Explore a magical world inspired by the Wizarding World.","https://www.hogwartslegacy.com/"],
-["Terraria","PC","Adventure","A 2D sandbox adventure with crafting and exploration.","https://store.steampowered.com/app/105600/"],
-["Stardew Valley","PC","Adventure","A farming simulation and role-playing adventure.","https://store.steampowered.com/app/413150/"],
-["Left 4 Dead 2","PC","Action","A cooperative zombie survival shooter.","https://store.steampowered.com/app/550/"],
-["Portal 2","PC","Adventure","A puzzle adventure based around portal mechanics.","https://store.steampowered.com/app/620/"]
+<script type="module">
+import * as THREE from "three";
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x02040c);
+scene.fog=new THREE.FogExp2(0x02040c,0.0018);
+
+const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,1200);
+camera.position.set(0,5,34);
+
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.25;
+document.body.appendChild(renderer.domElement);
+
+scene.add(new THREE.AmbientLight(0x9aafd8,1.1));
+const light=new THREE.PointLight(0x77baff,250,250);
+light.position.set(0,0,0);
+scene.add(light);
+
+const universe=new THREE.Group();
+scene.add(universe);
+
+// Star field
+const starPositions=[];
+for(let i=0;i<7500;i++){
+ const r=100+Math.random()*500;
+ const a=Math.random()*Math.PI*2;
+ const h=(Math.random()-.5)*400;
+ starPositions.push(Math.cos(a)*r,h,Math.sin(a)*r);
+}
+const starGeo=new THREE.BufferGeometry();
+starGeo.setAttribute("position",new THREE.Float32BufferAttribute(starPositions,3));
+const starField=new THREE.Points(starGeo,
+ new THREE.PointsMaterial({color:0xc9e6ff,size:.85}));
+scene.add(starField);
+
+// Central star
+const sun=new THREE.Mesh(
+ new THREE.SphereGeometry(2.2,48,48),
+ new THREE.MeshBasicMaterial({color:0x9bdcff})
+);
+universe.add(sun);
+const sunGlow=new THREE.Mesh(
+ new THREE.SphereGeometry(3.2,32,32),
+ new THREE.MeshBasicMaterial({color:0x278dff,transparent:true,opacity:.12})
+);
+universe.add(sunGlow);
+
+const worlds=[
+ {name:"GAMING UNIVERSE",color:0x287dff,size:1.8,pos:[-12,2,-5],
+  description:"Discover games, explore genres, read reviews and find your next adventure.",
+  options:["Game Discovery","Android Games","PC Games","Reviews & Guides"],
+  data:[
+   ["GAME DISCOVERY","Explore action, adventure, racing, strategy and many other genres. Find games for different platforms."],
+   ["ANDROID GAMES","Explore mobile games, their features, supported devices and official store pages."],
+   ["PC GAMES","Discover PC games, genres, system requirements and official game pages."],
+   ["REVIEWS & GUIDES","Read game introductions, beginner guides, tips and useful reviews."]
+  ]},
+ {name:"AI HUB",color:0x9a65ff,size:1.55,pos:[-5,-5,-10],
+  description:"Explore artificial intelligence, useful tools, learning resources and creative experiments.",
+  options:["AI Tools","Learn AI","Productivity","Creative AI"],
+  data:[
+   ["AI TOOLS","Discover AI tools for writing, research, learning, images and productivity. Tool availability and pricing should be checked on official sites."],
+   ["LEARN AI","Understand artificial intelligence, machine learning and language models through beginner-friendly lessons."],
+   ["PRODUCTIVITY","Explore practical ways to organize tasks, research information and improve workflows."],
+   ["CREATIVE AI","Explore responsible AI-assisted ideas for storytelling, design and creative projects."]
+  ]},
+ {name:"TECH & CYBER LAB",color:0x21d7c5,size:1.9,pos:[5,5,-12],
+  description:"Learn technology, coding, networking and responsible cybersecurity.",
+  options:["Technology","Coding Lab","Networking","Ethical Cybersecurity"],
+  data:[
+   ["TECHNOLOGY","Explore computers, smartphones, software, hardware and new technology."],
+   ["CODING LAB","Learn HTML, CSS, JavaScript and programming fundamentals with practical beginner projects."],
+   ["NETWORKING","Learn IP addresses, routers, DNS, internet protocols and computer networking."],
+   ["ETHICAL CYBERSECURITY","Learn digital safety, defensive security and authorized cybersecurity testing. Never test systems without permission."]
+  ]},
+ {name:"MYSTERY WORLD",color:0xffa84d,size:1.5,pos:[13,-2,-7],
+  description:"Enter fictional mysteries, solve puzzles and explore interactive adventures.",
+  options:["Mystery Stories","Puzzle Room","Case Files","Adventure Stories"],
+  data:[
+   ["MYSTERY STORIES","Explore original fictional mysteries and follow clues through each story."],
+   ["PUZZLE ROOM","Challenge yourself with logic puzzles, riddles and brain teasers."],
+   ["CASE FILES","Explore fictional investigations and connect clues to solve each case."],
+   ["ADVENTURE STORIES","Discover interactive fictional adventures and branching stories."]
+  ]},
+ {name:"CREATOR STUDIO",color:0xff5797,size:1.7,pos:[-1,9,-23],
+  description:"A creative space for video editing, graphic design and digital storytelling.",
+  options:["Video Editing","Graphic Design","Creator Guides","Inspiration"],
+  data:[
+   ["VIDEO EDITING","Explore editing tutorials, transitions, storytelling and video production workflows."],
+   ["GRAPHIC DESIGN","Learn thumbnail design, posters, typography, layouts and visual communication."],
+   ["CREATOR GUIDES","Find practical guides for planning, recording, editing and publishing content."],
+   ["INSPIRATION","Explore creative prompts and ideas for original projects."]
+  ]},
+ {name:"COMMUNITY",color:0xffdc6d,size:1.65,pos:[2,-10,-25],
+  description:"A place for ideas, learning, discussions and connections between creators.",
+  options:["Ideas","Learning Space","Discussions","Creator Network"],
+  data:[
+   ["IDEAS","Discover project ideas and useful suggestions from the RW Universe."],
+   ["LEARNING SPACE","Explore knowledge collections, tutorials and learning resources."],
+   ["DISCUSSIONS","A future moderated space for questions, respectful discussions and sharing knowledge."],
+   ["CREATOR NETWORK","Discover creator projects and opportunities to collaborate."]
+  ]}
 ];
 
-let current="All";
-function filter(type,btn){
- current=type;
- document.querySelectorAll("aside button").forEach(b=>b.classList.remove("active"));
- btn.classList.add("active");
- closeDetails();
- render();
-}
-function render(){
- const q=document.getElementById("search").value.toLowerCase();
- const list=games.filter(g=>
- (current==="All"||g[1]===current||g[2]===current)&&
- g[0].toLowerCase().includes(q)
+const planets=[];
+const raycaster=new THREE.Raycaster();
+const pointer=new THREE.Vector2();
+
+worlds.forEach((w,i)=>{
+ const group=new THREE.Group();
+ group.position.set(...w.pos);
+ universe.add(group);
+
+ const planet=new THREE.Mesh(
+  new THREE.SphereGeometry(w.size,48,48),
+  new THREE.MeshStandardMaterial({
+   color:w.color,roughness:.8,metalness:.12,
+   emissive:w.color,emissiveIntensity:.1
+  })
  );
- document.getElementById("heading").textContent=current==="All"?"EXPLORE GAMES":current.toUpperCase()+" GAMES";
- document.getElementById("games").innerHTML=list.length?list.map((g,i)=>`
- <div class="card">
- <h3>${g[0]}</h3>
- <span class="tag">${g[1]}</span>
- <span class="tag">${g[2]}</span>
- <div class="rating">⭐ Rating: See store reviews</div>
- <p>${g[3]}</p>
- <button class="action" onclick="showDetails('${encodeURIComponent(g[0])}')">VIEW FULL REVIEW →</button>
- </div>`).join(""):'<p>No games found.</p>';
+ planet.userData.index=i;
+ group.add(planet);
+
+ const atmosphere=new THREE.Mesh(
+  new THREE.SphereGeometry(w.size*1.13,32,32),
+  new THREE.MeshBasicMaterial({
+   color:w.color,transparent:true,opacity:.12,
+   side:THREE.BackSide
+  })
+ );
+ group.add(atmosphere);
+
+ if(i===0||i===4){
+  const ring=new THREE.Mesh(
+   new THREE.RingGeometry(w.size*1.35,w.size*1.8,80),
+   new THREE.MeshBasicMaterial({
+    color:w.color,side:THREE.DoubleSide,transparent:true,opacity:.48
+   })
+  );
+  ring.rotation.x=Math.PI/2.3;
+  group.add(ring);
+ }
+ planets.push({group,planet});
+});
+
+// Dust particles
+const dustPos=[];
+for(let i=0;i<1600;i++){
+ const r=20+Math.random()*75;
+ const a=Math.random()*Math.PI*2;
+ dustPos.push(Math.cos(a)*r,(Math.random()-.5)*25,Math.sin(a)*r);
 }
-function showDetails(encoded){
- const name=decodeURIComponent(encoded);
- const g=games.find(x=>x[0]===name);
- if(!g)return;
- document.getElementById("games").style.display="none";
- document.getElementById("heading").style.display="none";
- document.getElementById("details").style.display="block";
- document.getElementById("detailContent").innerHTML=`
- <h2>${g[0]}</h2>
- <span class="tag">${g[1]}</span><span class="tag">${g[2]}</span>
- <div class="rating">⭐ Check official store for current rating</div>
- <h3>About This Game</h3><p>${g[3]}</p>
- <h3>Game Information</h3>
- <ul><li>Platform: ${g[1]}</li><li>Genre: ${g[2]}</li><li>Price: Check official store</li></ul>
- <h3>Pros</h3><ul><li>Enjoyable gameplay experience</li><li>Explore its unique game mechanics</li></ul>
- <h3>Things to Consider</h3><ul><li>Check device requirements</li><li>Some games may include purchases</li></ul>
- <a class="link" href="${g[4]}" target="_blank" rel="noopener">OFFICIAL GAME LINK ↗</a>`;
- window.scrollTo(0,0);
+const dustGeo=new THREE.BufferGeometry();
+dustGeo.setAttribute("position",new THREE.Float32BufferAttribute(dustPos,3));
+const dust=new THREE.Points(dustGeo,
+ new THREE.PointsMaterial({color:0x668ac5,size:.55,transparent:true,opacity:.55}));
+universe.add(dust);
+
+let entered=false,dragging=false,rotating=false,selected=false;
+let lastX=0,lastY=0,rotationX=0,rotationY=0,zoom=34;
+
+document.getElementById("enter").onclick=()=>{
+ entered=true;
+ document.getElementById("intro").style.display="none";
+ document.getElementById("topbar").style.display="block";
+ document.getElementById("hint").style.display="block";
+ document.getElementById("universe-label").style.display="block";
+};
+
+function openWorld(index){
+ const w=worlds[index];
+ selected=true;
+ document.getElementById("world-title").textContent=w.name;
+ document.getElementById("world-description").textContent=w.description;
+ const menu=document.getElementById("world-menu");
+ const content=document.getElementById("content");
+ menu.innerHTML="";
+ content.style.display="none";
+ content.innerHTML="";
+
+ w.options.forEach((option,i)=>{
+  const button=document.createElement("button");
+  button.className="world-option";
+  button.textContent=option+" →";
+  button.onclick=()=>{
+   const item=w.data[i];
+   content.innerHTML="";
+   const title=document.createElement("h3");
+   title.textContent=item[0];
+   const para=document.createElement("p");
+   para.textContent=item[1];
+   content.append(title,para);
+   content.style.display="block";
+   content.scrollIntoView({behavior:"smooth",block:"nearest"});
+  };
+  menu.appendChild(button);
+ });
+
+ document.getElementById("world-screen").style.display="block";
+ document.getElementById("hint").style.display="none";
+ document.getElementById("universe-label").style.display="none";
 }
-function closeDetails(){
- document.getElementById("details").style.display="none";
- document.getElementById("games").style.display="grid";
- document.getElementById("heading").style.display="block";
+
+document.getElementById("back").onclick=()=>{
+ document.getElementById("world-screen").style.display="none";
+ document.getElementById("hint").style.display="block";
+ document.getElementById("universe-label").style.display="block";
+ selected=false;
+};
+
+renderer.domElement.addEventListener("pointerdown",e=>{
+ if(!entered||selected)return;
+ dragging=true;rotating=false;
+ lastX=e.clientX;lastY=e.clientY;
+ renderer.domElement.setPointerCapture(e.pointerId);
+});
+
+renderer.domElement.addEventListener("pointermove",e=>{
+ if(!dragging)return;
+ const dx=e.clientX-lastX,dy=e.clientY-lastY;
+ if(Math.abs(dx)+Math.abs(dy)>3)rotating=true;
+ rotationY+=dx*.004;
+ rotationX=Math.max(-.8,Math.min(.8,rotationX+dy*.003));
+ lastX=e.clientX;lastY=e.clientY;
+});
+
+renderer.domElement.addEventListener("pointerup",e=>{
+ if(!dragging)return;
+ dragging=false;
+ if(rotating||!entered||selected)return;
+ pointer.x=e.clientX/innerWidth*2-1;
+ pointer.y=-(e.clientY/innerHeight)*2+1;
+ raycaster.setFromCamera(pointer,camera);
+ const hits=raycaster.intersectObjects(planets.map(p=>p.planet));
+ if(hits.length)openWorld(hits[0].object.userData.index);
+});
+
+renderer.domElement.addEventListener("wheel",e=>{
+ if(entered&&!selected)zoom=Math.max(19,Math.min(65,zoom+e.deltaY*.025));
+},{passive:true});
+
+function animate(){
+ requestAnimationFrame(animate);
+ const t=performance.now()*.001;
+ universe.rotation.y+=(rotationY-universe.rotation.y)*.05;
+ universe.rotation.x+=(rotationX-universe.rotation.x)*.05;
+ planets.forEach((p,i)=>{
+  p.planet.rotation.y+=.0015;
+  p.group.position.y=worlds[i].pos[1]+Math.sin(t*.5+i)*.15;
+ });
+ starField.rotation.y+=.000025;
+ dust.rotation.y-=.00008;
+ if(entered&&!selected){
+  camera.position.z+=(zoom-camera.position.z)*.04;
+  camera.lookAt(0,0,0);
+ }
+ renderer.render(scene,camera);
 }
-render();
+animate();
+
+window.addEventListener("resize",()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+});
 </script>
 </body>
 </html>
